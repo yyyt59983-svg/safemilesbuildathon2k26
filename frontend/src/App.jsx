@@ -5,7 +5,7 @@ import SafeMap from './components/SafeMap'
 import { useRealtimeGps } from './hooks/useRealtimeGps'
 import { useVigilance } from './hooks/useVigilance'
 import { createSimulator } from './simulation'
-import { speak } from './voice'
+import { playDrowsySiren, speak, startContinuousSiren, stopContinuousSiren, stopSpeech, unlockAudio } from './voice'
 
 const START = {
   longitude: 77.5946,
@@ -523,11 +523,25 @@ export default function App() {
   useEffect(() => {
     if (!vigilanceOn || vigilance.level < 1) return
     const now = Date.now()
-    if (now - lastVigilanceSpeak.current < 8000) return
-    lastVigilanceSpeak.current = now
-    speak(vigilance.message, vigilance.level >= 2 ? 'critical' : 'hazard')
-    showToast(vigilance.message, vigilance.level >= 2 ? 'danger' : 'warn')
+    if (now - lastVigilanceSpeak.current >= 3800) {
+      lastVigilanceSpeak.current = now
+      speak(vigilance.message, vigilance.level >= 2 ? 'critical' : 'hazard')
+      showToast(vigilance.message, vigilance.level >= 2 ? 'danger' : 'warn')
+    }
+    if (vigilance.level === 1) {
+      playDrowsySiren(1)
+    }
   }, [vigilance.level, vigilance.message, vigilanceOn, showToast])
+
+  useEffect(() => {
+    if (vigilanceOn && vigilance.level >= 2) {
+      startContinuousSiren(vigilance.level)
+    } else {
+      stopContinuousSiren()
+    }
+  }, [vigilanceOn, vigilance.level])
+
+  useEffect(() => () => stopContinuousSiren(), [])
 
   // Compute current upcoming turn maneuver based on vehicle progress
   const currentTurn = useMemo(() => {
@@ -1035,7 +1049,7 @@ export default function App() {
   }, [merchants, shopFilter])
 
   const clinicCount = merchants.filter((m) => m.service_domain === 'CLINIC').length
-  const drowsy = vigilanceOn && vigilance.level >= 2
+  const drowsy = vigilanceOn && vigilance.level >= 1
   const originObj = useMemo(() => roadNodes.find((n) => n.id === srcNode) || null, [roadNodes, srcNode])
   const destObj = useMemo(() => roadNodes.find((n) => n.id === dstNode) || null, [roadNodes, dstNode])
   const originPin = srcCoord || originObj
@@ -1064,9 +1078,51 @@ export default function App() {
 
       <div className="stage">
         {vigilanceOn && (
-          <div className="vigilance-pane">
+          <div className={`vigilance-pane ${vigilance.level >= 2 ? 'alert-crit' : vigilance.level === 1 ? 'alert-warn' : ''}`}>
             <video ref={vigilance.videoRef} muted playsInline />
             <canvas ref={vigilance.canvasRef} />
+            <div className="vig-top-bar">
+              <span
+                className={`vig-status ${vigilance.eyesClosed
+                  ? 'closed'
+                  : vigilance.faceDetected
+                    ? 'open'
+                    : 'search'
+                  }`}
+              >
+                {vigilance.eyesClosed
+                  ? `😴 EYES CLOSED ${(vigilance.closedMs / 1000).toFixed(1)}s`
+                  : vigilance.faceDetected
+                    ? '👁️ EYES OPEN'
+                    : vigilance.engineStatus === 'loading'
+                      ? '⏳ LOADING AI'
+                      : '👤 ALIGN FACE'}
+              </span>
+              <div className="vig-top-actions">
+                <button
+                  type="button"
+                  className={`vig-mini-btn ${simFatigue ? 'active' : ''}`}
+                  onClick={() => {
+                    unlockAudio()
+                    setSimFatigue((s) => !s)
+                  }}
+                >
+                  {simFatigue ? 'Stop Test' : 'Test Alert'}
+                </button>
+                <button
+                  type="button"
+                  className="vig-mini-btn close"
+                  aria-label="Close Proxi camera"
+                  onClick={() => {
+                    setVigilanceOn(false)
+                    setSimFatigue(false)
+                    if (tab === 'proxi') setTab('home')
+                  }}
+                >
+                  ✕
+                </button>
+              </div>
+            </div>
             <div className="vigilance-hud">
               <div className={`vig-chip ${vigilance.level >= 2 ? 'danger' : vigilance.level === 1 ? 'warn' : ''}`}>
                 EAR <strong>{vigilance.ear.toFixed(2)}</strong>
@@ -1074,8 +1130,11 @@ export default function App() {
               <div className={`vig-chip ${vigilance.weaving > 5 ? 'warn' : ''}`}>
                 Weave <strong>{vigilance.weaving.toFixed(1)}</strong>
               </div>
-              <div className="vig-chip">
+              <div className={`vig-chip ${vigilance.level >= 2 ? 'danger' : vigilance.level === 1 ? 'warn' : ''}`}>
                 L<strong>{vigilance.level}</strong>
+              </div>
+              <div className="vig-chip">
+                {vigilance.engineStatus === 'mediapipe' ? 'AI Mesh' : vigilance.engineStatus === 'loading' ? 'Loading…' : 'Sim/Cam'}
               </div>
             </div>
           </div>
@@ -1280,8 +1339,11 @@ export default function App() {
             <button
               type="button"
               className={`fab ${vigilanceOn ? 'active' : ''}`}
-              title="Edge vigilance"
-              onClick={() => setVigilanceOn((v) => !v)}
+              title="Proxi eye-closure vigilance"
+              onClick={() => {
+                unlockAudio()
+                setVigilanceOn((v) => !v)
+              }}
             >
               <IconEye />
             </button>
@@ -1449,10 +1511,22 @@ export default function App() {
           )}
 
           {drowsy && (
-            <div className="drowsy-overlay">
+            <div className={`drowsy-overlay ${vigilance.level === 1 ? 'warn-only' : ''}`}>
               <h2>
-                DROWSINESS DETECTED
-                <em>PULL OVER &amp; REST</em>
+                {vigilance.level >= 2 ? '🔊 EYES CLOSED · SIREN ACTIVE' : 'WARNING · EYES CLOSING'}
+                <em>{vigilance.level >= 2 ? 'CONTINUOUS ALARM · PULL OVER & REST' : 'STAY ALERT · FOCUS ON ROAD'}</em>
+                <button
+                  type="button"
+                  className="drowsy-ack-btn"
+                  onClick={() => {
+                    stopContinuousSiren()
+                    stopSpeech()
+                    setSimFatigue(false)
+                    vigilance.resetFatigue()
+                  }}
+                >
+                  I&apos;m Awake
+                </button>
               </h2>
             </div>
           )}
@@ -1621,10 +1695,17 @@ export default function App() {
         </button>
         <button
           type="button"
-          className={`nav-item ${tab === 'proxi' ? 'active' : ''}`}
+          className={`nav-item ${tab === 'proxi' || vigilanceOn ? 'active' : ''}`}
           onClick={() => {
-            setTab('proxi')
-            setVigilanceOn(true)
+            unlockAudio()
+            if (vigilanceOn && tab === 'proxi') {
+              setVigilanceOn(false)
+              setSimFatigue(false)
+              setTab('home')
+            } else {
+              setTab('proxi')
+              setVigilanceOn(true)
+            }
           }}
         >
           <IconPeople />

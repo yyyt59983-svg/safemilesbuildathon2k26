@@ -1,0 +1,382 @@
+location_name,zone_category,raw_category,severity,base_radius_meters,elevation_delta,lat,lon
+Goraguntepalya Junction,Accident Zone,BLACKSPOT,High,500,0.0,13.026931,77.54409
+Peenya 8th Mile,Accident Zone,BLACKSPOT,High,500,0.0,13.043261,77.512554
+Jalahalli Cross,Accident Zone,BLACKSPOT,Medium,350,0.0,13.040074,77.518422
+Nagasandra Junction,Accident Zone,BLACKSPOT,High,500,0.0,13.047954,77.500142
+Madavara Toll Junction,Accident Zone,BLACKSPOT,High,600,0.0,13.057421,77.472806
+Hebbal Flyover & Loop,Accident Zone,BLACKSPOT,High,520,14.0,13.041662,77.589944
+Esteem Mall / Kodigehalli Junction,Accident Zone,BLACKSPOT,Medium,360,0.0,13.0585,77.5912
+Jakkur Aerodrome Stretch,Accident Zone,BLACKSPOT,Medium,380,0.0,13.077675,77.597682
+Yelahanka Kogilu Cross,Accident Zone,BLACKSPOT,High,500,0.0,13.104087,77.600944
+Sadahalli Toll Plaza Approach,Accident Zone,BLACKSPOT,High,600,0.0,13.211109,77.647022
+Tin Factory (Benniganahalli),Accident Zone,BLACKSPOT,High,500,0.0,12.9934,77.665063
+KR Puram Hanging Bridge & Junction,Accident Zone,BLACKSPOT,High,520,10.0,13.007516,77.695935
+Bhattarahalli Stretch,Accident Zone,BLACKSPOT,Medium,360,0.0,13.025597,77.714555
+Hoskote Toll Approach,Accident Zone,BLACKSPOT,High,600,0.0,13.073014,77.792138
+Silk Board Junction,Accident Zone,BLACKSPOT,High,520,0.0,12.916243,77.621447
+Bommanahalli Stretch,Accident Zone,BLACKSPOT,Medium,360,0.0,12.903458,77.623003
+Kudlu Gate Junction,Accident Zone,BLACKSPOT,Medium,360,0.0,12.890318,77.638948
+Singasandra Stretch,Accident Zone,BLACKSPOT,Medium,360,0.0,12.878738,77.642089
+Electronic City Flyover Entry/Exit,Accident Zone,BLACKSPOT,High,550,15.0,12.8456,77.6676
+Attibele State Border Stretch,Accident Zone,BLACKSPOT,High,550,0.0,12.775125,77.770922
+Nayandahalli Junction,Accident Zone,BLACKSPOT,High,500,0.0,12.941325,77.521212
+Rajarajeshwari Nagar Arch,Accident Zone,BLACKSPOT,Medium,360,0.0,12.927441,77.515522
+Kengeri Satellite Town,Accident Zone,BLACKSPOT,High,520,0.0,12.922973,77.484293
+Bidadi Industrial Stretch,Accident Zone,BLACKSPOT,High,520,0.0,12.798851,77.386995
+Marathahalli Bridge,Accident Zone,BLACKSPOT,High,500,8.0,12.956705,77.704642
+Bellandur / Ecospace Junction,Accident Zone,BLACKSPOT,High,500,0.0,12.937773,77.69467
+Iblur Junction,Accident Zone,BLACKSPOT,Medium,380,0.0,12.914919,77.655985
+Nagawara Junction,Accident Zone,BLACKSPOT,High,500,0.0,13.02686,77.618978
+Veerannapalya Junction,Accident Zone,BLACKSPOT,Medium,360,0.0,13.042479,77.613342
+Sakleshpur - Gundya Section,Ghat Section,GHAT,High,950,-740.0,12.828978,75.530831
+Mudigere - Belthangady Stretch,Ghat Section,GHAT,High,950,-720.0,13.059099,75.429833
+Thirthahalli - Someshwara Stretch,Ghat Section,GHAT,High,900,-560.0,13.496504,75.080588
+Sira Bypass,Accident Zone,BLACKSPOT,High,550,0.0,13.740947,76.905738
+Hiriyur Junction,Accident Zone,BLACKSPOT,High,550,0.0,13.944324,76.616741
+Davanagere Bypass,Accident Zone,BLACKSPOT,Medium,420,0.0,14.255883,75.830342
+Gabbur Cross (Hubballi),Accident Zone,BLACKSPOT,High,550,0.0,15.313279,75.137663
+Surathkal NITK Stretch,Accident Zone,BLACKSPOT,High,500,0.0,13.011191,74.796058
+Padubidri Junction,Accident Zone,BLACKSPOT,Medium,380,0.0,13.196988,74.768065
+Kundapura Flyover Approach,Accident Zone,BLACKSPOT,Medium,400,8.0,13.613374,74.728686
+Ankola - Karwar Ghat,Ghat Section,GHAT,High,900,-310.0,14.645359,74.331925
+Khalapur Toll Plaza Approach,Accident Zone,BLACKSPOT,High,600,0.0,18.800964,73.285203
+Khopoli Exit & Food Mall Stretch,Accident Zone,BLACKSPOT,High,520,0.0,18.787747,73.343818
+Bor Ghat (Khandala - Lonavala Section),Ghat Section,GHAT,High,950,-530.0,18.7661,73.353254
+Urse Toll Plaza Approach,Accident Zone,BLACKSPOT,High,600,0.0,18.703997,73.639126
+Navale Bridge & Vadgaon Stretch,Accident Zone,BLACKSPOT,High,550,-85.0,18.459986,73.823128
+Katraj New Tunnel Approach,Accident Zone,BLACKSPOT,High,520,-45.0,18.399387,73.857292
+Chakan MIDC Junction,Accident Zone,BLACKSPOT,High,500,0.0,18.762311,73.862545
+Sion Circle & Panjarpol Junction,Accident Zone,BLACKSPOT,High,500,0.0,19.042179,72.863593
+Chheda Nagar Junction,Accident Zone,BLACKSPOT,High,500,0.0,19.066924,72.906668
+Powai IIT Main Gate Stretch,Accident Zone,BLACKSPOT,Medium,360,0.0,19.132619,72.91497
+Dahisar Check Naka,Accident Zone,BLACKSPOT,High,550,0.0,19.257806,72.871859
+Fountain Hotel & Gaimukh Ghat,Ghat Section,GHAT,Medium,850,-180.0,19.285757,72.935962
+Vasai Creek Bridge Approach,Accident Zone,BLACKSPOT,High,520,12.0,19.289575,72.904987
+Manor & Charoti Naka Stretch,Accident Zone,BLACKSPOT,High,520,0.0,19.722766,72.909615
+Kasara Ghat (Thal Ghat),Ghat Section,GHAT,High,950,-480.0,19.690193,73.494844
+Dwarka Circle & Sinnar Bypass,Accident Zone,BLACKSPOT,High,500,0.0,19.994273,73.797055
+Waluj MIDC Stretch,Accident Zone,BLACKSPOT,Medium,380,0.0,19.847504,75.257953
+Jamtha & Butibori Industrial Stretch,Accident Zone,BLACKSPOT,High,550,0.0,20.928193,79.00708
+Kathipara Flyover Merge,Accident Zone,BLACKSPOT,High,520,10.0,13.00769,80.203839
+Koyambedu & Maduravoyal Interchange,Accident Zone,BLACKSPOT,High,520,0.0,13.064365,80.166955
+Tambaram - Perungalathur Bottleneck,Accident Zone,BLACKSPOT,High,520,0.0,12.905247,80.088334
+Pallavaram - Chromepet Stretch,Accident Zone,BLACKSPOT,Medium,380,0.0,12.95219,80.141168
+Sriperumbudur SIPCOT Stretch,Accident Zone,BLACKSPOT,High,520,0.0,12.966614,79.945808
+Walajapet Toll Plaza Approach,Accident Zone,BLACKSPOT,Medium,450,0.0,12.925473,79.363789
+Ambur - Vaniyambadi Bypass,Accident Zone,BLACKSPOT,High,520,0.0,12.787417,78.718821
+Zuzuvadi (Hosur Border) & Sipcot,Accident Zone,BLACKSPOT,High,550,0.0,12.768402,77.791425
+Krishnagiri Toll & Flyover Approach,Accident Zone,BLACKSPOT,High,600,0.0,12.515208,78.009377
+Thoppur Ghat Section,Ghat Section,GHAT,High,950,-320.0,11.94195,78.049655
+Omalur & Kondalampatti Bypass,Accident Zone,BLACKSPOT,High,520,0.0,11.742854,78.047267
+Karur Bypass & Culvert Approaches,Accident Zone,BLACKSPOT,Medium,400,0.0,10.821767,78.382865
+Tirumangalam & Kappalur Stretch,Accident Zone,BLACKSPOT,High,520,0.0,9.823824,77.986224
+Thiruvanmiyur - Uthandi & Mahabalipuram,Accident Zone,BLACKSPOT,High,550,0.0,12.868768,80.247209
+Tindivanam & Villupuram Bypass,Accident Zone,BLACKSPOT,High,550,0.0,12.226168,79.651505
+Panjappur & Palpannai Junction,Accident Zone,BLACKSPOT,High,520,0.0,10.750258,78.651316
+Neelambur & Madukkarai Stretch,Accident Zone,BLACKSPOT,High,550,0.0,11.06443,77.086131
+Gachibowli & Nanakramguda Interchange,Accident Zone,BLACKSPOT,High,550,0.0,17.443622,78.351964
+Shamshabad Airport & Pedda Golconda Stretch,Accident Zone,BLACKSPOT,High,550,0.0,17.261144,78.393194
+LB Nagar Junction,Accident Zone,BLACKSPOT,High,520,0.0,17.350162,78.551094
+Medchal & Kompally Stretch,Accident Zone,BLACKSPOT,High,520,0.0,17.633993,78.484315
+Patancheru Industrial Stretch,Accident Zone,BLACKSPOT,High,520,0.0,17.528609,78.267425
+Choutuppal & Malkapur Stretch,Accident Zone,BLACKSPOT,High,520,0.0,17.252603,78.896404
+Narketpally Junction,Accident Zone,BLACKSPOT,High,520,0.0,17.236961,79.218542
+Suryapet & Kodad Bypass Stretch,Accident Zone,BLACKSPOT,High,550,0.0,17.080014,79.792533
+Ibrahimpatnam & Gollapudi Junction,Accident Zone,BLACKSPOT,High,550,0.0,16.537453,80.584897
+Gajuwaka & NAD Junction,Accident Zone,BLACKSPOT,High,520,0.0,17.681398,83.213006
+Anakapalli Bypass & Sabbavaram Stretch,Accident Zone,BLACKSPOT,High,520,0.0,17.68897,83.003476
+Diwancheruvu Junction (Rajahmundry),Accident Zone,BLACKSPOT,High,520,0.0,17.044811,81.843722
+Eluru Bypass & Denduluru Stretch,Accident Zone,BLACKSPOT,Medium,400,0.0,16.710426,81.115382
+Autonagar & Medikonduru Stretch,Accident Zone,BLACKSPOT,High,520,0.0,16.291519,80.454159
+Ongole Bypass Stretch,Accident Zone,BLACKSPOT,Medium,400,0.0,15.505871,80.049945
+Kurnool Bypass & Panchalingala Checkpost,Accident Zone,BLACKSPOT,High,550,0.0,15.830925,78.042537
+Gooty & Anantapur Bypass Stretch,Accident Zone,BLACKSPOT,High,520,0.0,15.12279,77.636011
+Thalappady State Border Stretch,Accident Zone,BLACKSPOT,High,520,0.0,12.759153,74.872503
+Kannur Bypass & Dharmashala Stretch,Accident Zone,BLACKSPOT,High,520,0.0,11.876384,75.373797
+Ramanattukara Junction,Accident Zone,BLACKSPOT,High,520,0.0,11.178088,75.86562
+Thamarassery Churam (Lakkidi Ghat),Ghat Section,GHAT,High,950,-680.0,11.520567,76.02035
+Edappally & Vyttila Junctions,Accident Zone,BLACKSPOT,High,550,0.0,10.025487,76.307985
+Aroor - Cherthala Stretch,Accident Zone,BLACKSPOT,High,520,0.0,9.878311,76.303883
+Kuthiran Tunnel & Ghat Approach,Ghat Section,GHAT,Medium,850,-160.0,10.575743,76.382496
+Mannuthy & Chalakudy Stretch,Accident Zone,BLACKSPOT,High,520,0.0,10.536992,76.26406
+Kollam Bypass Stretch,Accident Zone,BLACKSPOT,Medium,400,0.0,8.887053,76.59067
+Kazhakkoottam & Technopark Stretch,Accident Zone,BLACKSPOT,High,520,0.0,8.566026,76.873787
+Narol - Naroda Stretch,Accident Zone,BLACKSPOT,High,550,0.0,22.972977,72.589598
+Sarkhej - Vaishnodevi Junctions,Accident Zone,BLACKSPOT,High,550,0.0,22.983483,72.50072
+Dumad Chowkdi & Golden Chowkdi,Accident Zone,BLACKSPOT,High,550,0.0,22.427719,73.239959
+Narmada Bridge Approach & GIDC,Accident Zone,BLACKSPOT,High,550,10.0,21.629321,72.99451
+Kamrej & Sachin Stretch,Accident Zone,BLACKSPOT,High,520,0.0,21.279777,72.948269
+Vapi & Bhilad Stretch,Accident Zone,BLACKSPOT,Medium,400,0.0,20.373548,72.908438
+Shahpura & Kotputli Stretch,Accident Zone,BLACKSPOT,High,550,0.0,27.36908,75.890172
+200-Feet Bypass & Heerapura,Accident Zone,BLACKSPOT,High,520,0.0,26.888821,75.726117
+Kishangarh Bypass & Toll Approach,Accident Zone,BLACKSPOT,High,600,0.0,26.588559,74.861097
+Bhilwara Bypass Stretch,Accident Zone,BLACKSPOT,Medium,400,0.0,25.470994,74.696132
+Goverdhan Vilas & Pratap Nagar,Accident Zone,BLACKSPOT,High,520,0.0,24.540448,73.689445
+Pali Road & Kuri Bhagtasani,Accident Zone,BLACKSPOT,Medium,400,0.0,26.253589,73.016651
+Chingrighata Crossing,Accident Zone,BLACKSPOT,High,520,0.0,22.558022,88.411317
+Ruby Hospital & Science City Crossing,Accident Zone,BLACKSPOT,High,520,0.0,22.514851,88.401428
+Park Circus 7-Point & Shyambazar,Accident Zone,BLACKSPOT,High,520,0.0,22.54078,88.373881
+Dankuni Toll Plaza & Kona Stretch,Accident Zone,BLACKSPOT,High,600,0.0,22.68209,88.290744
+Durgapur & Asansol Bypass Stretch,Accident Zone,BLACKSPOT,High,520,0.0,23.535048,87.338043
+Kolaghat Bridge Approach,Accident Zone,BLACKSPOT,High,550,10.0,22.440431,87.819157
+Kharagpur Chowrangee & Bypass,Accident Zone,BLACKSPOT,Medium,400,0.0,22.34309,87.301288
+Balasore Bypass & Remuna Stretch,Accident Zone,BLACKSPOT,High,520,0.0,21.500642,86.919884
+Manguli Chhak & Choudwar Stretch,Accident Zone,BLACKSPOT,High,550,0.0,20.600761,85.891204
+Rasulgarh Square & Khandagiri Square,Accident Zone,BLACKSPOT,High,550,0.0,20.295207,85.854273
+Dewas Naka & Rau Circle,Accident Zone,BLACKSPOT,High,550,0.0,22.633651,75.805105
+Karond & Bhanpur Crossing,Accident Zone,BLACKSPOT,High,520,0.0,23.297423,77.402544
+Tilwara Ghat Approach & Bhedaghat Chowk,Accident Zone,BLACKSPOT,Medium,400,0.0,23.131746,79.800987
+Sithouli & Maharajpura Stretch,Accident Zone,BLACKSPOT,High,520,0.0,26.202101,78.081559
+Chorhatta & Bela Bypass Stretch,Accident Zone,BLACKSPOT,High,520,0.0,24.756085,81.381057
+Samrala Chowk & Ladhowal Toll Approach,Accident Zone,BLACKSPOT,High,600,0.0,30.91061,75.879574
+PAP Chowk & Rama Mandi Junction,Accident Zone,BLACKSPOT,High,550,0.0,31.306716,75.627794
+Golden Gate & Vallah Bypass Stretch,Accident Zone,BLACKSPOT,Medium,400,0.0,31.635666,74.87875
+Zirakpur Flyover & Patiala Chowk,Accident Zone,BLACKSPOT,High,550,10.0,30.62546,76.82355
+Rajpura Bypass Stretch,Accident Zone,BLACKSPOT,Medium,400,0.0,30.477686,76.593766
+Zero Mile & Didarganj Stretch,Accident Zone,BLACKSPOT,High,550,0.0,25.609324,85.123525
+Gobarsahi & Chandni Chowk,Accident Zone,BLACKSPOT,High,520,0.0,26.148255,85.33161
+Dobhi & Sherghati Stretch,Accident Zone,BLACKSPOT,High,520,0.0,24.502809,84.895053
+Zero Mile Purnia & Gulabbagh Stretch,Accident Zone,BLACKSPOT,Medium,400,0.0,25.775872,87.408767
+Booty More & Rampur Junction,Accident Zone,BLACKSPOT,High,520,0.0,23.395423,85.384365
+Dimna Chowk & Pardih Stretch,Accident Zone,BLACKSPOT,High,520,0.0,22.820356,86.2124
+Govindpur & Nirsa Stretch,Accident Zone,BLACKSPOT,High,520,0.0,23.798128,86.282731
+Tatibandh Chowk & Telibandha Stretch,Accident Zone,BLACKSPOT,High,550,0.0,21.259477,81.568985
+Kumhari Toll & Power House Bhilai,Accident Zone,BLACKSPOT,High,600,0.0,21.254641,81.521899
+Sirgitti & Pendridih Bypass Stretch,Accident Zone,BLACKSPOT,Medium,400,0.0,22.040755,82.138908
+Khanapara & Jalukbari Junction,Accident Zone,BLACKSPOT,High,550,0.0,26.121113,91.812834
+Amingaon & Changsari Stretch,Accident Zone,BLACKSPOT,High,520,0.0,26.186158,91.669951
+Raha & Nagaon Bypass Stretch,Accident Zone,BLACKSPOT,Medium,400,0.0,26.331365,92.752476
+Chabua & Mohanbari Stretch,Accident Zone,BLACKSPOT,Medium,400,0.0,27.559569,95.146793
+Parwanoo & Dharampur Stretch,Accident Zone,BLACKSPOT,High,520,180.0,30.837887,76.960175
+Nurpur & Nagrota Bagwan Stretch,Accident Zone,BLACKSPOT,Medium,400,90.0,32.299739,75.883963
+Mohabewala & Prem Nagar Stretch,Accident Zone,BLACKSPOT,High,520,0.0,30.287906,77.998033
+Bahadrabad & Roorkee Bypass,Accident Zone,BLACKSPOT,High,520,0.0,29.919726,78.043667
+Rudrapur & Sitarganj Stretch,Accident Zone,BLACKSPOT,Medium,400,0.0,28.970718,79.397284
+Nagrota & Samba Stretch,Accident Zone,BLACKSPOT,High,520,80.0,32.790847,74.90476
+Parimpora & Pampore Stretch,Accident Zone,BLACKSPOT,High,520,0.0,34.035112,74.899077
+Porvorim & Mapusa Junction,Accident Zone,BLACKSPOT,High,520,0.0,15.525136,73.828272
+Verna & Margao Bypass Stretch,Accident Zone,BLACKSPOT,Medium,400,0.0,15.351026,73.930372
+Naharlagun & Nirjuli Stretch,Accident Zone,BLACKSPOT,Medium,400,60.0,27.130855,93.709712
+Umiam & Khanapara Border Stretch,Accident Zone,BLACKSPOT,High,550,240.0,25.65193,91.888898
+Sekmai & Lilong Stretch,Accident Zone,BLACKSPOT,Medium,400,0.0,24.965581,93.886458
+Seling & Bawngkawn Stretch,Accident Zone,BLACKSPOT,Medium,400,140.0,23.753454,92.7281
+Chumoukedima & Purana Bazaar,Accident Zone,BLACKSPOT,High,520,40.0,25.808681,93.714867
+Agartala Bypass & Jirania Stretch,Accident Zone,BLACKSPOT,Medium,400,0.0,23.841558,91.434303
+Transport Chowk & Sector 26 Stretch,Accident Zone,BLACKSPOT,High,520,0.0,30.730009,76.809112
+Gorimedu & Villianur Junction,Accident Zone,BLACKSPOT,High,520,0.0,11.953532,79.793609
+Vapi-Daman Link & Kachigam Stretch,Accident Zone,BLACKSPOT,Medium,400,0.0,20.393337,72.878837
+Kharu & Upshi Corridor Stretch,Accident Zone,BLACKSPOT,Medium,450,350.0,33.925139,77.734379
+Garacharma & Wimberlygunj Stretch,Accident Zone,BLACKSPOT,Medium,400,0.0,11.61287,92.70487
+Mandya & Maddur Bypass Stretch,Accident Zone,BLACKSPOT,High,550,0.0,12.636894,76.727548
+Hattargi & Sankeshwar Stretch,Accident Zone,BLACKSPOT,High,520,0.0,16.128405,74.516424
+Hadapsar & Yavat Stretch,Accident Zone,BLACKSPOT,High,520,0.0,18.526967,73.927825
+Avinashi & Perundurai Stretch,Accident Zone,BLACKSPOT,High,520,0.0,11.190007,77.267991
+Kamta Chauraha & Mohanlalganj Stretch,Accident Zone,BLACKSPOT,High,550,0.0,26.875144,81.035559
+Talwandi & Baran Road Stretch,Accident Zone,BLACKSPOT,Medium,400,0.0,25.146737,75.840709
+Barasat & Airport Stretch,Accident Zone,BLACKSPOT,High,520,0.0,22.719107,88.482623
+Dasarahalli & Bagalgunte Stretch,Accident Zone,BLACKSPOT,High,520,0.0,13.062524,77.499472
+Hosa Road & Chandapura Junction,Accident Zone,BLACKSPOT,High,520,0.0,12.800904,77.711491
+Toranagallu & Kudatini Stretch,Accident Zone,BLACKSPOT,High,520,0.0,15.195966,76.678099
+Humnabad Ring & Sedam Road Stretch,Accident Zone,BLACKSPOT,Medium,400,0.0,17.240896,76.769744
+Wagholi & Shikrapur Stretch,Accident Zone,BLACKSPOT,High,520,0.0,18.58063,73.98331
+Pimpalgaon Baswant & Malegaon Stretch,Accident Zone,BLACKSPOT,Medium,400,0.0,20.163372,73.985059
+Mohol & Solapur Bypass Stretch,Accident Zone,BLACKSPOT,Medium,400,0.0,17.770961,75.643505
+Tirunelveli Bypass & Kayathar Stretch,Accident Zone,BLACKSPOT,Medium,400,0.0,8.549501,77.580518
+Tuticorin Port & Kovilpatti Stretch,Accident Zone,BLACKSPOT,Medium,400,0.0,9.17559,77.8687
+Babhatpur Airport & Kachhwa Stretch,Accident Zone,BLACKSPOT,High,520,0.0,25.453966,82.880517
+Naini & Phaphamau Bridge Approach,Accident Zone,BLACKSPOT,High,550,10.0,25.392673,81.859081
+Naushad Chauraha & Sahjanwa Stretch,Accident Zone,BLACKSPOT,High,520,0.0,26.75474,83.195913
+Husnabad & Ghanpur Stretch,Accident Zone,BLACKSPOT,Medium,400,0.0,18.126649,79.211147
+Renigunta & Tirupati Bypass Stretch,Accident Zone,BLACKSPOT,High,520,0.0,13.638451,79.510519
+Sarpavaram & Gollaprolu Stretch,Accident Zone,BLACKSPOT,Medium,400,0.0,17.001887,82.224838
+Madhapar Chowk & Gondal Bypass,Accident Zone,BLACKSPOT,High,520,0.0,22.305326,70.802838
+Sihor & Talaja Stretch,Accident Zone,BLACKSPOT,Medium,400,0.0,21.720494,71.960559
+Bikaner Bypass & Phalodi Stretch,Accident Zone,BLACKSPOT,Medium,400,0.0,28.015929,73.317137
+Bardhaman Bypass & Krishnanagar Stretch,Accident Zone,BLACKSPOT,High,520,0.0,23.249571,87.868175
+Ainthapali & Vedvyas Stretch,Accident Zone,BLACKSPOT,Medium,400,0.0,21.508338,83.991816
+Hebbal - KR Puram Stretch,Accident Zone,BLACKSPOT,High,550,0.0,13.024128,77.643539
+Columbia Asia / Manipal Hospital Junction,Accident Zone,BLACKSPOT,High,520,0.0,12.349809,76.660198
+Navanagar & Hubballi Airport Approach,Accident Zone,BLACKSPOT,Medium,400,0.0,15.393841,75.082094
+Jewargi & Afzalpur Stretch,Accident Zone,BLACKSPOT,Medium,400,0.0,17.012195,76.775235
+Hinjawadi Phase 1-3 & Wakad Flyover,Accident Zone,BLACKSPOT,High,550,10.0,18.602249,73.764445
+Hingna & Borkhedi Stretch,Accident Zone,BLACKSPOT,High,520,0.0,20.991603,78.873242
+Shiroli MIDC & Kagal Stretch,Accident Zone,BLACKSPOT,High,520,0.0,16.575089,74.315257
+Mattuthavani & Kappalur Stretch,Accident Zone,BLACKSPOT,High,520,0.0,9.947721,78.156894
+Attur Bypass & Mallur Stretch,Accident Zone,BLACKSPOT,Medium,400,0.0,11.599541,78.596271
+Sikandra & Bhagwan Talkies Stretch,Accident Zone,BLACKSPOT,High,520,0.0,27.21273,77.950149
+Abupur & Pilkhuwa Stretch,Accident Zone,BLACKSPOT,High,550,0.0,28.71425,77.654851
+Invertis University & Bareilly Bypass,Accident Zone,BLACKSPOT,Medium,400,0.0,28.458234,79.404745
+Balanagar & Bowenpally Stretch,Accident Zone,BLACKSPOT,High,520,0.0,17.476822,78.421965
+Maddilapalem & Rushikonda Stretch,Accident Zone,BLACKSPOT,Medium,400,0.0,17.735225,83.320937
+Palsana & Bardoli Stretch,Accident Zone,BLACKSPOT,High,520,0.0,21.085941,72.978046
+Harmada & Choumu Stretch,Accident Zone,BLACKSPOT,Medium,400,0.0,27.015396,75.769298
+Uluberia & Bagnan Stretch,Accident Zone,BLACKSPOT,High,520,0.0,22.470032,88.101111
+Panikoili & Keonjhar Bypass,Accident Zone,BLACKSPOT,High,520,0.0,20.92663,86.247603
+Banaswadi & Ramamurthy Nagar Flyover,Accident Zone,BLACKSPOT,High,520,8.0,13.012022,77.677782
+Kolar Bypass & Narasapura Industrial Stretch,Accident Zone,BLACKSPOT,High,520,0.0,13.138254,78.004395
+Gubbi & Tiptur Bypass Stretch,Accident Zone,BLACKSPOT,Medium,400,0.0,13.309574,76.94007
+Balehonnur & Kalasa Road Stretch,Ghat Section,GHAT,High,900,-320.0,13.347882,75.46167
+Deviramanagudda & Devimane Ghat,Ghat Section,GHAT,High,950,-540.0,14.518673,74.573177
+Bantwal & BC Road Junction,Accident Zone,BLACKSPOT,High,520,0.0,12.895379,75.040862
+Sampaje Ghat Section,Ghat Section,GHAT,High,950,-650.0,12.495347,75.570255
+Chorla Ghat & Jamboti Stretch,Ghat Section,GHAT,High,950,-580.0,15.690589,74.368225
+Bandra-Worli Sea Link & Kalanagar Junction,Accident Zone,BLACKSPOT,High,550,0.0,19.05467,72.848509
+Dehu Road & Somatane Phata Stretch,Accident Zone,BLACKSPOT,High,520,0.0,18.680047,73.734331
+Khambatki Ghat Section,Ghat Section,GHAT,High,900,-290.0,18.02,73.985
+Ambenali Ghat (Mahabaleshwar-Poladpur),Ghat Section,GHAT,High,950,-850.0,17.934,73.572
+Kashedi Ghat Section,Ghat Section,GHAT,High,900,-420.0,17.945,73.385
+Amboli Ghat Section,Ghat Section,GHAT,High,950,-640.0,15.966721,74.010528
+Mulshi - Mangaon Ghat Stretch,Ghat Section,GHAT,High,950,-520.0,18.445233,73.428097
+Malshej Ghat Section,Ghat Section,GHAT,High,950,-610.0,19.341711,73.790889
+Red Hills & Karanodai Toll Stretch,Accident Zone,BLACKSPOT,High,550,0.0,13.192268,80.183849
+Pallikonda & Gudiyatham Cross,Accident Zone,BLACKSPOT,Medium,400,0.0,12.905489,78.940936
+Kallar - Coonoor Ghat (14 Hairpin Bends),Ghat Section,GHAT,High,950,-1420.0,11.345945,76.796528
+Kodaikanal Ghat Road (Batlagundu-Silver Cascade),Ghat Section,GHAT,High,950,-1550.0,10.241993,77.510299
+Salem - Yercaud 20 Hairpin Bends,Ghat Section,GHAT,High,950,-1100.0,11.785207,78.207539
+Cumbum Mettu Ghat Section,Ghat Section,GHAT,High,900,-680.0,9.739406,77.285301
+Nagercoil & Marthandam Stretch,Accident Zone,BLACKSPOT,High,520,0.0,8.312249,77.247335
+Neriamangalam - Adimali Ghat Stretch,Ghat Section,GHAT,High,950,-580.0,10.053941,76.774217
+Attappadi Ghat Section (9 Hairpin Bends),Ghat Section,GHAT,High,900,-520.0,11.07506,76.565517
+Kuttiady Churam (10 Hairpin Bends),Ghat Section,GHAT,High,950,-640.0,11.668433,75.759258
+Plappally - Pamba Ghat Stretch,Ghat Section,GHAT,High,900,-420.0,9.416102,77.06765
+Palarivattom & Kundannoor Junction,Accident Zone,BLACKSPOT,High,550,0.0,10.002949,76.305988
+Alipiri - Tirumala Up & Down Ghat Roads,Ghat Section,GHAT,High,950,-850.0,13.682705,79.346991
+Lambasingi & Ananthagiri Ghat Section,Ghat Section,GHAT,High,950,-720.0,17.818181,82.492717
+Simhachalam Ghat & Pendurthi Junction,Accident Zone,BLACKSPOT,Medium,450,-140.0,17.821358,83.206582
+Mannanur - Srisailam Ghat Section,Ghat Section,GHAT,High,950,-480.0,16.372518,78.758335
+Attapur & Mehdipatnam Junction,Accident Zone,BLACKSPOT,High,550,0.0,17.367224,78.430728
+Kathgodam - Jeolikote - Nainital Ghat,Ghat Section,GHAT,High,950,-1350.0,29.34448,79.48334
+Rajpur - Mussoorie Ghat Stretch,Ghat Section,GHAT,High,950,-1150.0,30.456901,78.078291
+Devprayag - Srinagar - Rudraprayag Stretch,Ghat Section,GHAT,High,950,-420.0,30.146144,78.598585
+Pandoh Dam & Aut Tunnel Ghat Stretch,Ghat Section,GHAT,High,950,-380.0,31.765362,77.162993
+Kufri - Narkanda Mountain Stretch,Ghat Section,GHAT,High,950,-620.0,31.100663,77.263384
+Dharamshala Bypass & Cantt Ghat Stretch,Ghat Section,GHAT,Medium,800,-480.0,32.235267,76.326238
+Ramban - Banihal - Nashri Tunnel Stretch,Ghat Section,GHAT,High,950,-720.0,33.211637,75.205099
+Rangpo - Singtam - Ranipool Stretch,Ghat Section,GHAT,High,950,-450.0,27.231997,88.497084
+Sevoke - Teesta Bazaar & Kurseong Stretch,Ghat Section,GHAT,High,950,-520.0,26.879722,88.470803
+Saputara Ghat Section,Ghat Section,GHAT,Medium,850,-680.0,20.579669,73.747888
+Mount Abu Ghat Section,Ghat Section,GHAT,Medium,850,-920.0,24.592433,72.708188
+Sunki & Pottangi Ghat Section,Ghat Section,GHAT,High,950,-640.0,18.562332,82.963941
+Matkuli - Pachmarhi Ghat Section,Ghat Section,GHAT,Medium,850,-560.0,22.473682,78.436054
+Keshkal Ghat (12 Hairpin Bends),Ghat Section,GHAT,High,950,-410.0,20.083284,81.589058
+Peenya Industrial Phase 1-4 & Laggere Bridge,Accident Zone,BLACKSPOT,High,550,0.0,13.008434,77.526581
+Garvebhavipalya & Hongasandra Junction,Accident Zone,BLACKSPOT,High,550,0.0,12.895066,77.634582
+Charmadi Lower Ghats & Periyashanthi Stretch,Ghat Section,GHAT,High,950,-650.0,12.822643,75.226504
+Majali & Sadashivgad Bridge Stretch,Accident Zone,BLACKSPOT,Medium,420,0.0,14.853991,74.134915
+Baba Budangiri & Kemmangundi Ghat Stretch,Ghat Section,GHAT,High,950,-650.0,13.517052,75.771372
+Hospete Bypass & Sandur Stretch,Accident Zone,BLACKSPOT,High,550,0.0,15.266493,76.38723
+Santacruz & Vile Parle Flyover Stretch,Accident Zone,BLACKSPOT,High,550,0.0,19.078181,72.867775
+Magarpatta & Phursungi Junction,Accident Zone,BLACKSPOT,High,550,0.0,18.511154,73.927382
+Kumbharli Ghat Section,Ghat Section,GHAT,High,950,-650.0,17.420775,73.666515
+Pen & Nagothane Bridge Stretch,Accident Zone,BLACKSPOT,High,550,0.0,18.735385,73.086816
+Anjaneri & Trimbakeshwar Ghat Stretch,Ghat Section,GHAT,Medium,800,-420.0,19.946016,73.586847
+Pardi & Kalamna Market Stretch,Accident Zone,BLACKSPOT,High,550,0.0,21.167855,79.140907
+Guindy Kathipara Ramp & St. Thomas Mount,Accident Zone,BLACKSPOT,High,550,0.0,13.00769,80.203839
+Naduvattam & Pykara Ghat Stretch,Ghat Section,GHAT,High,950,-650.0,11.479888,76.544376
+Vattalakundu & Palani Ghat Approach,Ghat Section,GHAT,High,950,-650.0,10.163609,77.759098
+Palpannai & Thiruverumbur Stretch,Accident Zone,BLACKSPOT,Medium,420,0.0,10.740397,78.790619
+Aliyar & Valparai Ghat (40 Hairpin Bends),Ghat Section,GHAT,High,950,-650.0,10.327993,76.955726
+Oragadam & Walajabad Stretch,Accident Zone,BLACKSPOT,High,550,0.0,12.838646,79.945235
+Mundakkayam & Peermade Ghat Stretch,Ghat Section,GHAT,High,950,-650.0,9.572015,76.995899
+Bavali & Thirunelly Forest Stretch,Ghat Section,GHAT,Medium,800,-420.0,11.909898,75.994875
+Kakkanad & InfoPark Junction,Accident Zone,BLACKSPOT,High,550,0.0,10.01657,76.34275
+Nadukani Ghat Section,Ghat Section,GHAT,High,950,-650.0,11.368769,76.327499
+Sabbavaram to Araku Valley Ghat Stretch,Ghat Section,GHAT,High,950,-650.0,18.323442,82.880583
+Nallamala Ghat Stretch (Dornal Pass),Ghat Section,GHAT,High,950,-650.0,15.790968,79.506492
+Naidupeta & Tada Border Stretch,Accident Zone,BLACKSPOT,High,550,0.0,13.928918,79.832709
+Narsingi & Kokapet Interchange,Accident Zone,BLACKSPOT,High,550,0.0,17.389682,78.355957
+Nirmal Ghat & Boath Stretch,Ghat Section,GHAT,High,950,-650.0,19.091521,78.396609
+Kazipet & Hanamkonda Bypass,Accident Zone,BLACKSPOT,Medium,420,0.0,17.969557,79.490983
+Koteshwar & Chamba Ghat Stretch,Ghat Section,GHAT,High,950,-650.0,30.34561,78.39432
+Ranikhet & Almora Ghat Stretch,Ghat Section,GHAT,Medium,800,-420.0,29.632301,79.415414
+Jalori Pass Ghat Section,Ghat Section,GHAT,High,950,-650.0,31.537249,77.371758
+Theog & Narkanda Ghat Stretch,Ghat Section,GHAT,Medium,800,-420.0,31.119887,77.363618
+Batote & Assar Mountain Stretch,Ghat Section,GHAT,High,950,-650.0,33.122726,75.321021
+Zewan & Pantha Chowk Stretch,Accident Zone,BLACKSPOT,Medium,420,0.0,34.028581,74.90579
+Geyzing & Pelling Ghat Stretch,Ghat Section,GHAT,Medium,800,-420.0,27.300372,88.23565
+Gorubathan & Lava Ghat Stretch,Ghat Section,GHAT,High,950,-650.0,27.085999,88.660494
+Santragachi & Kona Flyover Stretch,Accident Zone,BLACKSPOT,High,550,0.0,22.582213,88.279811
+Junagadh Bypass & Girnar Hill Stretch,Ghat Section,GHAT,Medium,800,-420.0,21.526958,70.5231
+Sanand & Changodar Stretch,Accident Zone,BLACKSPOT,High,550,0.0,22.940221,72.456713
+Kankroli & Nathdwara Stretch,Accident Zone,BLACKSPOT,Medium,420,0.0,24.912186,73.913749
+Laxmipur & Koraput Ghat Stretch,Ghat Section,GHAT,High,950,-650.0,18.723202,82.61006
+Shahpura & Dindori Ghat Stretch,Ghat Section,GHAT,Medium,800,-420.0,22.907087,80.884692
+Ambikapur & Jashpur Ghat Stretch,Ghat Section,GHAT,High,950,-650.0,23.122634,83.198189
+Madavara Exhibition Centre & Nelamangala Stretch,Accident Zone,BLACKSPOT,High,550,0.0,13.114913,77.38256
+Chandapura & Suryanagar Stretch,Accident Zone,BLACKSPOT,High,550,0.0,12.800904,77.711491
+Ankola & Yellapur Forest Stretch,Ghat Section,GHAT,High,950,-650.0,14.963444,74.712079
+Kottigehara & Mudigere Ghat Approach,Ghat Section,GHAT,High,950,-650.0,13.121079,75.525094
+Indi & Sindagi Highway Stretch,Accident Zone,BLACKSPOT,Medium,420,0.0,17.17446,75.955376
+Jewargi Bypass & Kamalapur Stretch,Accident Zone,BLACKSPOT,Medium,420,0.0,17.583692,76.98185
+Vikhroli & Mulund Check Naka Stretch,Accident Zone,BLACKSPOT,High,550,0.0,19.170472,72.961045
+Narayangaon & Junnar Stretch,Accident Zone,BLACKSPOT,Medium,420,0.0,19.120289,73.973288
+Wai & Pasarni Ghat Stretch,Ghat Section,GHAT,High,950,-650.0,17.942374,73.919254
+Chiplun & Sangameshwar Stretch,Accident Zone,BLACKSPOT,High,550,0.0,17.525341,73.515567
+Igatpuri & Ghoti Stretch,Ghat Section,GHAT,High,950,-650.0,19.716776,73.624474
+Saoner & Mansar Stretch,Accident Zone,BLACKSPOT,Medium,420,0.0,21.384709,78.918807
+Poonamallee Bypass & Sriperumbudur Toll,Accident Zone,BLACKSPOT,High,550,0.0,12.966614,79.945808
+Gudalur & Masinagudi Ghat Stretch,Ghat Section,GHAT,High,950,-650.0,11.56829,76.638966
+Kodaikanal Upper Lake & Pillar Rocks Stretch,Ghat Section,GHAT,Medium,800,-420.0,10.233712,77.491972
+Manapparai & Thuvarankurichi Stretch,Accident Zone,BLACKSPOT,Medium,420,0.0,10.60823,78.423125
+Sathyamangalam & Bannari Ghat Stretch,Ghat Section,GHAT,High,950,-650.0,11.552814,77.138882
+Courtallam & Shencottai Ghat Stretch,Ghat Section,GHAT,High,950,-650.0,8.974656,77.250729
+Adimali & Munnar Ghat Stretch,Ghat Section,GHAT,High,950,-650.0,10.014427,76.955457
+Sultan Bathery & Muthanga Stretch,Accident Zone,BLACKSPOT,Medium,420,0.0,11.726396,76.327992
+Kothamangalam & Muvattupuzha Stretch,Accident Zone,BLACKSPOT,High,550,0.0,10.13328,76.736122
+Walayar & Pudussery Stretch,Accident Zone,BLACKSPOT,High,550,0.0,10.846787,76.837587
+Chintapalli & Maredumilli Ghat Stretch,Ghat Section,GHAT,High,950,-650.0,17.598898,81.712103
+Dornal & Atmakur Forest Stretch,Ghat Section,GHAT,High,950,-650.0,15.498673,78.505373
+Gudur & Venkatachalam Stretch,Accident Zone,BLACKSPOT,Medium,420,0.0,14.157656,79.856755
+Bibinagar & Bhuvanagiri Stretch,Accident Zone,BLACKSPOT,Medium,420,0.0,17.517279,78.886338
+Jadcherla & Kalwakurthy Stretch,Accident Zone,BLACKSPOT,Medium,420,0.0,16.769916,78.137723
+Adilabad Bypass & Echoda Ghat Stretch,Ghat Section,GHAT,High,950,-650.0,19.430701,78.448799
+Kotdwar & Lansdowne Ghat Stretch,Ghat Section,GHAT,High,950,-650.0,29.837841,78.681756
+Joshimath & Govindghat Stretch,Ghat Section,GHAT,High,950,-650.0,30.555575,79.561261
+Manali & Rohtang Approach Stretch,Ghat Section,GHAT,High,950,-650.0,32.245461,77.187293
+Rampur & Jeori Mountain Stretch,Ghat Section,GHAT,High,950,-650.0,31.45158,77.638562
+Ramsu & Qazigund Mountain Stretch,Ghat Section,GHAT,High,950,-650.0,33.336516,75.192404
+Pampore & Awantipora Stretch,Accident Zone,BLACKSPOT,Medium,420,0.0,33.91891,75.01465
+Gangtok & Nathula Approach Stretch,Ghat Section,GHAT,High,950,-650.0,27.377884,88.770921
+Kurseong & Sukna Hill Stretch,Ghat Section,GHAT,High,950,-650.0,26.790112,88.365044
+Bagnan & Kolaghat Stretch,Accident Zone,BLACKSPOT,High,550,0.0,22.440431,87.819157
+Chorwad & Somnath Stretch,Accident Zone,BLACKSPOT,Medium,420,0.0,21.053935,70.290232
+Sarkhej & Sanand Stretch,Accident Zone,BLACKSPOT,High,550,0.0,23.023888,72.385148
+Rishabhdeo & Kherwara Stretch,Ghat Section,GHAT,High,950,-650.0,24.083108,73.68951
+Rayagada & Kashipur Ghat Stretch,Ghat Section,GHAT,Medium,800,-420.0,19.373179,83.116745
+Mandla Bypass & Bichhiya Stretch,Accident Zone,BLACKSPOT,Medium,420,0.0,22.687107,80.581634
+Kondagaon & Baderajpur Stretch,Accident Zone,BLACKSPOT,Medium,420,0.0,19.588577,81.662874
+Gaurikund & Sonprayag Slope Stretch,Landslide Zone,LANDSLIDE,High,900,-550.0,30.631706,78.998662
+Helang & Marwari Slope Stretch,Landslide Zone,LANDSLIDE,High,900,-550.0,30.498596,79.619054
+Tawaghat & Dharchula Gorge Stretch,Landslide Zone,LANDSLIDE,High,900,-550.0,29.849114,80.541471
+Dharasu & Gangnani Cliff Stretch,Landslide Zone,LANDSLIDE,High,900,-550.0,30.902977,78.679782
+Kotropi & Thalot Slope Stretch,Landslide Zone,LANDSLIDE,High,900,-550.0,31.651662,77.009254
+Tapri & Urni Gorge Stretch,Landslide Zone,LANDSLIDE,High,900,-550.0,31.517064,78.097474
+Banjar & Ghiyagi Slope Stretch,Landslide Zone,LANDSLIDE,High,900,-550.0,31.635134,77.435286
+Khajjiar & Chamba Gorge Stretch,Landslide Zone,LANDSLIDE,Medium,750,-380.0,32.54857,76.059722
+Thathri & Pul Doda Cliff Stretch,Landslide Zone,LANDSLIDE,High,900,-550.0,33.10754,75.774309
+Digdol & Panthyal Slide Stretch,Landslide Zone,LANDSLIDE,High,900,-550.0,33.2492,75.2078
+Reasi & Panthal Hill Stretch,Landslide Zone,LANDSLIDE,High,900,-550.0,33.069103,74.83787
+Chungthang & Lachung Valley Stretch,Landslide Zone,LANDSLIDE,High,900,-550.0,27.604236,88.64652
+Rangpo & Rhenock Hill Stretch,Landslide Zone,LANDSLIDE,High,900,-550.0,27.174665,88.644336
+Paglajhora & Tindharia Slide Stretch,Landslide Zone,LANDSLIDE,High,900,-550.0,26.854131,88.334923
+Kalijhora & Teesta Bridge Stretch,Landslide Zone,LANDSLIDE,High,900,-550.0,27.070287,88.472368
+Sela Pass & Jang Slope Stretch,Landslide Zone,LANDSLIDE,High,900,-550.0,27.503564,92.104435
+Roing & Mayodia Pass Stretch,Landslide Zone,LANDSLIDE,High,900,-550.0,28.136847,95.843082
+Pynursla & Dawki Escarpment Stretch,Landslide Zone,LANDSLIDE,High,900,-550.0,25.317928,91.914174
+Jowai & Sonapur Slide Stretch,Landslide Zone,LANDSLIDE,High,900,-550.0,25.44347,92.197318
+Phesama & Kohima Bypass Slope Stretch,Landslide Zone,LANDSLIDE,High,900,-550.0,25.629931,94.115341
+Hualngo & Serchhip Hill Stretch,Landslide Zone,LANDSLIDE,Medium,750,-380.0,23.305251,92.845512
+Maram & Tamenglong Hill Stretch,Landslide Zone,LANDSLIDE,High,900,-550.0,25.414248,94.095347
+Meppadi & Chooralmala Slope Stretch,Landslide Zone,LANDSLIDE,High,900,-550.0,11.499232,76.159871
+Devikulam & Gap Road Slope Stretch,Landslide Zone,LANDSLIDE,High,900,-550.0,10.065623,77.107671
+Maruthonkara & Kuttiady Slope Stretch,Landslide Zone,LANDSLIDE,High,900,-550.0,11.645892,75.798666
+Talacauvery & Makkandur Slope Stretch,Landslide Zone,LANDSLIDE,High,900,-550.0,12.386257,75.528003
+Aniyoor & Charmadi Ghat Slope Stretch,Landslide Zone,LANDSLIDE,High,900,-550.0,13.059099,75.429833
+Arbail & Devimane Ghat Slope Stretch,Landslide Zone,LANDSLIDE,High,900,-550.0,14.72538,74.640339
+Poladpur & Taliye Hill Stretch,Landslide Zone,LANDSLIDE,High,900,-550.0,17.985002,73.467154
+Chiplun & Parshuram Ghat Slope Stretch,Landslide Zone,LANDSLIDE,High,900,-550.0,17.558017,73.502083
+Pratapgad & Poladpur Slope Stretch,Landslide Zone,LANDSLIDE,High,900,-550.0,17.93596,73.578354
+Kotagiri & Lovedale Slope Stretch,Landslide Zone,LANDSLIDE,High,900,-550.0,11.423043,76.865821
+Aruvankadu & Wellington Slope Stretch,Landslide Zone,LANDSLIDE,Medium,750,-380.0,11.359534,76.769611
+Ananthagiri & Paderu Hill Stretch,Landslide Zone,LANDSLIDE,High,900,-550.0,18.079153,82.663223
+Deomali & Pottangi Hill Stretch,Landslide Zone,LANDSLIDE,Medium,750,-380.0,18.70675,82.852934

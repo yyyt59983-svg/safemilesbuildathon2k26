@@ -255,12 +255,16 @@ export default function NavigationModal({
   tunnelClosed,
   onToggleTunnelClosure,
   loading,
+  simulating,
+  onViewDirections,
+  onStartJourney,
 }) {
   const [subTab, setSubTab] = useState('paths') // paths | algos | hmm
 
   if (!open) return null
 
   const activeRoute = allPaths[selectedRouteIdx] || singleResult
+  const hasRoute = Boolean(activeRoute?.geometry?.length >= 2)
 
   return (
     <div className="overlay" onClick={onClose}>
@@ -418,6 +422,11 @@ export default function NavigationModal({
                         {eta && (
                           <span>
                             · GNN CI {fmtDuration(eta.eta_low_s)}–{fmtDuration(eta.eta_high_s)}
+                          </span>
+                        )}
+                        {r.metadata?.ai_risk && (
+                          <span className={`risk-badge ${r.metadata.ai_risk.overall_tier.toLowerCase()}`}>
+                            AI Risk {Math.round(r.metadata.ai_risk.peak_risk_score * 100)}% ({r.metadata.ai_risk.overall_tier})
                           </span>
                         )}
                       </div>
@@ -579,6 +588,25 @@ export default function NavigationModal({
               </div>
             </div>
           )}
+        </div>
+
+        <div className="nav-journey-bar">
+          <button
+            type="button"
+            className="nav-btn-dir"
+            disabled={loading}
+            onClick={() => onViewDirections?.(activeRoute)}
+          >
+            🧭 Directions
+          </button>
+          <button
+            type="button"
+            className={`nav-btn-start ${simulating ? 'running' : ''} ${!hasRoute ? 'muted' : ''}`}
+            disabled={loading}
+            onClick={() => onStartJourney?.(activeRoute)}
+          >
+            {simulating ? '■ Stop Journey' : '▶ Start Journey'}
+          </button>
         </div>
       </div>
     </div>

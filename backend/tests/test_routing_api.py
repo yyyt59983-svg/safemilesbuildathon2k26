@@ -156,6 +156,60 @@ class TestRoutingAPI(unittest.TestCase):
         ]:
             self.assertIn(expected, titles)
 
+        # AI Road Risk Detector endpoints
+        r_risk_ghat = self._req(
+            "POST",
+            "/api/v1/risk/predict",
+            {
+                "lat": 18.7661,
+                "lon": 73.353254,
+                "speed_kmh": 82.0,
+                "weather": "Heavy Rain",
+                "visibility_m": 180.0,
+                "is_night": 1,
+                "curvature_deg": 48.0,
+            },
+        )
+        self.assertEqual(r_risk_ghat.status_code, 200)
+        d_ghat = r_risk_ghat.json()
+        self.assertEqual(d_ghat["risk_tier"], "HIGH")
+        self.assertGreaterEqual(d_ghat["risk_score"], 0.70)
+
+        # Weather-Hazard Coupling: Landslide Zone + Rain enforces >= 0.80 even at low speed
+        r_risk_slide = self._req(
+            "POST",
+            "/predict-risk",
+            {
+                "lat": 30.631706,
+                "lon": 78.998662,
+                "speed_kmh": 20.0,
+                "weather": "Rain",
+                "visibility_m": 600.0,
+                "is_night": 0,
+                "curvature_deg": 10.0,
+            },
+        )
+        self.assertEqual(r_risk_slide.status_code, 200)
+        d_slide = r_risk_slide.json()
+        self.assertGreaterEqual(d_slide["risk_score"], 0.80)
+        self.assertEqual(d_slide["risk_tier"], "HIGH")
+
+        # Route-level AI risk scoring
+        r_route_risk = self._req(
+            "POST",
+            "/api/v1/risk/route",
+            {
+                "geometry": [[73.33, 18.81], [73.368, 18.765], [73.41, 18.74]],
+                "speed_kmh": 70.0,
+                "weather": "Heavy Rain",
+                "visibility_m": 220.0,
+                "is_night": 1,
+            },
+        )
+        self.assertEqual(r_route_risk.status_code, 200)
+        self.assertGreater(r_route_risk.json()["sampled_waypoints"], 1)
+        self.assertIn(r_route_risk.json()["overall_tier"], ("MODERATE", "HIGH"))
+
 
 if __name__ == "__main__":
     unittest.main()

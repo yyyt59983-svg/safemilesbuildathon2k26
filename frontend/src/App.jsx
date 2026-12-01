@@ -23,10 +23,48 @@ const SHOP_CATS = [
   { id: 'CLINIC', label: 'Hospital', emoji: '🏥' },
 ]
 
+const MAP_CATEGORIES = [
+  { id: 'restaurant', label: 'Restaurants', emoji: '🍽️' },
+  { id: 'shop', label: 'Shops', emoji: '🛍️' },
+  { id: 'pharmacy', label: 'Pharmacies', emoji: '💊' },
+  { id: 'hospital', label: 'Hospitals', emoji: '🏥' },
+  { id: 'fuel', label: 'Fuel', emoji: '⛽' },
+  { id: 'atm', label: 'ATMs', emoji: '🏦' },
+  { id: 'car_repair', label: 'Mechanics', emoji: '🔧' },
+]
+
 function fmtDist(m) {
   if (m == null) return '—'
   if (m < 1000) return `${Math.round(m)} m`
   return `${(m / 1000).toFixed(1)} km`
+}
+
+function distMeters(lat1, lon1, lat2, lon2) {
+  const toRad = (d) => (d * Math.PI) / 180
+  const r = 6371000
+  const dLat = toRad(lat2 - lat1)
+  const dLon = toRad(lon2 - lon1)
+  const a =
+    Math.sin(dLat / 2) ** 2 +
+    Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2
+  return r * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a))
+}
+
+function placeIconFor(cat = '') {
+  const c = String(cat).toLowerCase()
+  if (c.includes('restaurant') || c.includes('fast_food') || c.includes('dhaba') || c.includes('food')) return '🍽️'
+  if (c.includes('cafe') || c.includes('coffee') || c.includes('bakery')) return '☕'
+  if (c.includes('hospital') || c.includes('clinic') || c.includes('pharmacy') || c.includes('doctor')) return '🏥'
+  if (c.includes('puncture') || c.includes('tyre')) return '🛞'
+  if (c.includes('mechanic') || c.includes('car_repair') || c.includes('auto')) return '🔧'
+  if (c.includes('crane')) return '🏗️'
+  if (c.includes('fuel') || c.includes('gas') || c.includes('petrol')) return '⛽'
+  if (c.includes('temple') || c.includes('worship') || c.includes('hindu') || c.includes('church') || c.includes('mosque')) return '🛕'
+  if (c.includes('hotel') || c.includes('rest') || c.includes('lodge') || c.includes('guest')) return '🛏️'
+  if (c.includes('park') || c.includes('truck')) return '🅿️'
+  if (c.includes('school') || c.includes('college') || c.includes('university')) return '🏫'
+  if (c.includes('shop') || c.includes('supermarket') || c.includes('mall') || c.includes('store') || c.includes('company')) return '🏪'
+  return '📍'
 }
 
 function IconMenu() {
@@ -151,12 +189,27 @@ export default function App() {
   const [hazards, setHazards] = useState([])
   const [merchants, setMerchants] = useState([])
   const [pois, setPois] = useState([])
+  const [osmPlaces, setOsmPlaces] = useState([])
+  const [activePlaceCategory, setActivePlaceCategory] = useState(null)
   const [online, setOnline] = useState(true)
   const [simulating, setSimulating] = useState(false)
   const [vigilanceOn, setVigilanceOn] = useState(false)
   const [simFatigue, setSimFatigue] = useState(false)
   const [selectedHazard, setSelectedHazard] = useState(null)
+  const [hazardPopupVisible, setHazardPopupVisible] = useState(false)
+  const [weatherPopupVisible, setWeatherPopupVisible] = useState(false)
+  const [aiRisk, setAiRisk] = useState(null)
+  const [riskPopupVisible, setRiskPopupVisible] = useState(false)
+  const [sheetExpanded, setSheetExpanded] = useState(false)
+  const [sheetDragY, setSheetDragY] = useState(0)
   const [toast, setToast] = useState(null)
+  const hazardTimerRef = useRef(null)
+  const weatherTimerRef = useRef(null)
+  const riskTimerRef = useRef(null)
+  const lastRiskKeyRef = useRef('')
+  const lastPopupHazardKeyRef = useRef('')
+  const sheetDragStartRef = useRef(null)
+  const sheetScrollRef = useRef(null)
   const [sosOpen, setSosOpen] = useState(false)
   const [weather, setWeather] = useState(null)
   const [sosForm, setSosForm] = useState({
@@ -172,8 +225,11 @@ export default function App() {
   const [algorithms, setAlgorithms] = useState([])
   const [srcNode, setSrcNode] = useState('')
   const [dstNode, setDstNode] = useState('')
+  const [srcCoord, setSrcCoord] = useState(null)
+  const [dstCoord, setDstCoord] = useState(null)
   const [srcCustomLabel, setSrcCustomLabel] = useState('')
   const [dstCustomLabel, setDstCustomLabel] = useState('')
+  const [selectedPlace, setSelectedPlace] = useState(null)
   const [mapPickMode, setMapPickMode] = useState(null) // 'src' | 'dst' | null
   const [liveGpsEnabled, setLiveGpsEnabled] = useState(true)
   const [useGpsAsOrigin, setUseGpsAsOrigin] = useState(true)
@@ -229,6 +285,16 @@ export default function App() {
           if (pos.snapped.node_id !== srcNode) {
             setSrcNode(pos.snapped.node_id)
           }
+          setSrcCoord((prev) => {
+            if (
+              prev &&
+              Math.abs(prev.lat - pos.latitude) < 0.0014 &&
+              Math.abs(prev.lon - pos.longitude) < 0.0014
+            ) {
+              return prev
+            }
+            return { lat: pos.latitude, lon: pos.longitude, name: `My GPS (${pos.snapped.road_name})` }
+          })
           setSrcCustomLabel(`My GPS (${pos.snapped.road_name})`)
         }
       },
@@ -251,13 +317,30 @@ export default function App() {
         radius_km: 40,
       }
       try {
-        const [h, m, p, tr, allH, allM] = await Promise.all([
+        const effRain = Math.max(rainMm, weather?.precipitation_mm_hr || 0)
+        const weatherCat = effRain >= 15 ? 'Heavy Rain' : effRain >= 1 ? 'Rain' : 'Clear'
+        const visM = effRain >= 15 ? 220 : effRain >= 1 ? 550 : 850
+        const hrNow = new Date().getHours()
+        const isNight = hrNow < 6 || hrNow >= 19 ? 1 : 0
+
+        const [h, m, p, tr, allH, allM, riskRes] = await Promise.all([
           api.hazardsNearby(body),
           api.merchantsNearby(body, false),
           api.poisNearby(body),
           api.triggerRadius(pos.speedMps || 0),
           api.hazards(),
           api.merchants(),
+          api
+            .riskPredict({
+              lat: pos.latitude,
+              lon: pos.longitude,
+              speed_kmh: pos.speedKmh || 45,
+              weather: weatherCat,
+              visibility_m: visM,
+              is_night: isNight,
+              curvature_deg: 5.0,
+            })
+            .catch(() => null),
         ])
         const hMap = Object.fromEntries(h.map((x) => [x.id, x]))
         const mMap = Object.fromEntries(m.map((x) => [x.id, x]))
@@ -265,6 +348,16 @@ export default function App() {
         setMerchants(allM.map((x) => (mMap[x.id] ? mMap[x.id] : { ...x })))
         setPois(p)
         setTriggerR(tr.trigger_radius_m)
+        if (riskRes) {
+          setAiRisk(riskRes)
+          const rk = `${riskRes.risk_tier}:${riskRes.matched_zone?.location_name || 'clear'}`
+          if (riskRes.risk_tier === 'HIGH' && lastRiskKeyRef.current !== rk) {
+            lastRiskKeyRef.current = rk
+            setRiskPopupVisible(true)
+            if (riskTimerRef.current) clearTimeout(riskTimerRef.current)
+            riskTimerRef.current = setTimeout(() => setRiskPopupVisible(false), 5000)
+          }
+        }
         setOnline(true)
 
         for (const hz of h.filter((x) => x.approaching)) {
@@ -290,17 +383,40 @@ export default function App() {
   )
 
   const loadAllPaths = useCallback(
-    async (src = srcNode, dst = dstNode, method = multiMethod, hr = departureHour, rain = rainMm, closed = closedEdges) => {
-      if (!src || !dst) {
+    async (
+      src = srcNode,
+      dst = dstNode,
+      method = multiMethod,
+      hr = departureHour,
+      rain = rainMm,
+      closed = closedEdges,
+      sCoord = srcCoord,
+      dCoord = dstCoord,
+    ) => {
+      const effSrcCoord =
+        sCoord ||
+        (useGpsAsOrigin
+          ? { lat: vehicleRef.current.latitude, lon: vehicleRef.current.longitude }
+          : null)
+      if (!src && !effSrcCoord) {
         setAllPaths([])
         setSingleResult(null)
-        return
+        return []
+      }
+      if (!dst && !dCoord) {
+        setAllPaths([])
+        setSingleResult(null)
+        return []
       }
       setNavLoading(true)
       try {
         const res = await api.routingAllPaths({
-          src,
-          dst,
+          src: src || undefined,
+          dst: dst || undefined,
+          src_lat: effSrcCoord?.lat ?? undefined,
+          src_lon: effSrcCoord?.lon ?? undefined,
+          dst_lat: dCoord?.lat ?? undefined,
+          dst_lon: dCoord?.lon ?? undefined,
           method,
           max_paths: 15,
           max_stretch: 1.9,
@@ -309,16 +425,19 @@ export default function App() {
           use_gnn: true,
           closed_edges: closed,
         })
-        setAllPaths(res.paths || [])
+        const paths = res.paths || []
+        setAllPaths(paths)
         setSelectedRouteIdx(0)
         setSingleResult(null)
+        return paths
       } catch (e) {
         showToast(e.message || 'Routing failed', 'danger')
+        return []
       } finally {
         setNavLoading(false)
       }
     },
-    [srcNode, dstNode, multiMethod, departureHour, rainMm, closedEdges, showToast],
+    [srcNode, dstNode, srcCoord, dstCoord, multiMethod, departureHour, rainMm, closedEdges, showToast],
   )
 
   const loadRoutingNetwork = useCallback(async () => {
@@ -338,33 +457,35 @@ export default function App() {
 
   useEffect(() => {
     let alive = true
-    ;(async () => {
-      try {
-        const [allH, allM, nearby] = await Promise.all([
-          api.hazards(),
-          api.merchants(),
-          api.hazardsNearby({
-            latitude: vehicle.latitude,
-            longitude: vehicle.longitude,
-            speed_mps: 0,
-            heading_deg: vehicle.heading || 0,
-            radius_km: 40,
-          }),
-        ])
-        if (!alive) return
-        const nearMap = Object.fromEntries(nearby.map((x) => [x.id, x]))
-        setHazards(allH.map((x) => nearMap[x.id] || { ...x, approaching: false }))
-        setMerchants(allM)
-        await refreshSpatial(vehicle)
-        api.weather(vehicle.latitude, vehicle.longitude).then(setWeather).catch(() => {})
-      } catch (e) {
-        if (!alive) return
-        showToast(String(e.message || e), 'danger')
-      }
-      if (alive) {
-        await loadRoutingNetwork()
-      }
-    })()
+      ; (async () => {
+        try {
+          const [allH, allM, allP, nearby] = await Promise.all([
+            api.hazards(),
+            api.merchants(),
+            api.pois().catch(() => []),
+            api.hazardsNearby({
+              latitude: vehicle.latitude,
+              longitude: vehicle.longitude,
+              speed_mps: 0,
+              heading_deg: vehicle.heading || 0,
+              radius_km: 40,
+            }),
+          ])
+          if (!alive) return
+          const nearMap = Object.fromEntries(nearby.map((x) => [x.id, x]))
+          setHazards(allH.map((x) => nearMap[x.id] || { ...x, approaching: false }))
+          setMerchants(allM)
+          if (allP?.length) setPois(allP)
+          await refreshSpatial(vehicle)
+          api.weather(vehicle.latitude, vehicle.longitude).then(setWeather).catch(() => { })
+        } catch (e) {
+          if (!alive) return
+          showToast(String(e.message || e), 'danger')
+        }
+        if (alive) {
+          await loadRoutingNetwork()
+        }
+      })()
     return () => {
       alive = false
     }
@@ -434,15 +555,19 @@ export default function App() {
 
   const runSingleAlgorithm = async (algId) => {
     setActiveAlgorithm(algId)
-    if (!srcNode || !dstNode) {
+    if ((!srcNode && !srcCoord) || (!dstNode && !dstCoord)) {
       showToast('Select Origin (A) and Destination (B) first', 'warn')
       return
     }
     setNavLoading(true)
     try {
       const res = await api.routingSolve({
-        src: srcNode,
-        dst: dstNode,
+        src: srcNode || undefined,
+        dst: dstNode || undefined,
+        src_lat: srcCoord?.lat ?? undefined,
+        src_lon: srcCoord?.lon ?? undefined,
+        dst_lat: dstCoord?.lat ?? undefined,
+        dst_lon: dstCoord?.lon ?? undefined,
         algorithm: algId,
         weight_mode: weightMode,
         departure_hour: departureHour,
@@ -528,35 +653,74 @@ export default function App() {
 
   const handleMapClick = async ({ lat, lon }) => {
     try {
-      const snapped = await api.routingSnap(lat, lon)
-      const pickedId = snapped.node_id
-      if (!pickedId) return
-
       if (mapPickMode === 'src') {
+        const snapped = await api.routingSnap(lat, lon)
+        const pickedId = snapped.node_id
         setUseGpsAsOrigin(false)
         setSrcNode(pickedId)
+        setSrcCoord({ lat, lon })
         setSrcCustomLabel(`${snapped.node_name} (${snapped.road_name})`)
         setMapPickMode(null)
         setNavOpen(true)
         showToast(`Origin snapped to ${snapped.road_name} (${snapped.offset_m}m)`, 'ok')
-      } else {
-        if (!srcNode) {
+        return
+      }
+      if (mapPickMode === 'dst') {
+        const snapped = await api.routingSnap(lat, lon)
+        const pickedId = snapped.node_id
+        if (!srcNode && !srcCoord) {
           const originSnap = gps.snappedInfo?.node_id
             ? { node_id: gps.snappedInfo.node_id, road_name: gps.snappedInfo.road_name }
             : await api.routingSnap(vehicle.latitude, vehicle.longitude)
           if (originSnap?.node_id) {
             setSrcNode(originSnap.node_id)
+            setSrcCoord({ lat: vehicle.latitude, lon: vehicle.longitude })
             setSrcCustomLabel(`My GPS (${originSnap.road_name})`)
           }
         }
         setDstNode(pickedId)
+        setDstCoord({ lat, lon })
         setDstCustomLabel(`${snapped.node_name} (${snapped.road_name})`)
-        if (mapPickMode === 'dst') {
-          setMapPickMode(null)
-          setNavOpen(true)
-        }
-        showToast(`Destination snapped to ${snapped.road_name} (${snapped.offset_m}m)`, 'ok')
+        setMapPickMode(null)
+        setNavOpen(true)
+        showToast(`Destination set to ${snapped.road_name}`, 'ok')
+        return
       }
+
+      // Normal map tap: inspect stop / shop / restaurant details like Google Maps (without dropping a pin)
+      setSelectedPlace({
+        kind: 'loading',
+        id: `${lat.toFixed(5)},${lon.toFixed(5)}`,
+        name: 'Checking stop details…',
+        category: 'place',
+        category_label: 'Looking up nearby place',
+        subtitle: 'Fetching name, hours & address',
+        lat,
+        lon,
+      })
+      const rev = await api.routingReverse(lat, lon)
+      const plLat = rev.lat ?? lat
+      const plLon = rev.lon ?? lon
+      setSelectedPlace({
+        kind: rev.kind || 'place',
+        id: rev.id || `${plLat.toFixed(5)},${plLon.toFixed(5)}`,
+        name: rev.name || rev.road_name || 'Roadside Stop',
+        category: rev.category || 'place',
+        category_label: rev.category_label || 'Stop',
+        address: rev.address || rev.subtitle || rev.road_name,
+        subtitle: rev.subtitle || rev.road_name,
+        phone: rev.phone,
+        opening_hours: rev.opening_hours,
+        website: rev.website,
+        description: rev.description,
+        rating: rev.rating,
+        fee: rev.fee,
+        is_24_7: rev.is_24_7,
+        distance_m: distMeters(vehicle.latitude, vehicle.longitude, plLat, plLon),
+        node_id: rev.node_id,
+        lat: plLat,
+        lon: plLon,
+      })
     } catch {
       /* ignore */
     }
@@ -566,25 +730,31 @@ export default function App() {
     setLiveGpsEnabled(true)
     setUseGpsAsOrigin(true)
     gps.requestOnce()
+    setSrcCoord({ lat: vehicle.latitude, lon: vehicle.longitude })
     if (gps.snappedInfo?.node_id) {
       setSrcNode(gps.snappedInfo.node_id)
       setSrcCustomLabel(`My GPS (${gps.snappedInfo.road_name})`)
       showToast(`Origin set to live GPS on ${gps.snappedInfo.road_name}`, 'ok')
     } else {
-      setSrcCustomLabel('Acquiring live GPS…')
-      showToast('Requesting browser GPS location…', 'ok')
+      setSrcCustomLabel('My Location (GPS)')
+      showToast('Origin set to current location', 'ok')
     }
   }
 
-  const startSim = () => {
-    if (simRef.current?.running) {
+  const startSim = (overrideCoords = null) => {
+    const useCoords = Array.isArray(overrideCoords) && overrideCoords.length >= 2 ? overrideCoords : activeRouteCoords
+    if (simRef.current?.running && !overrideCoords) {
       simRef.current.stop()
       simRef.current = null
       setSimulating(false)
       setVehicle((v) => ({ ...v, speedMps: 0, speedKmh: 0 }))
       return
     }
-    if (activeRouteCoords.length < 2) {
+    if (simRef.current?.running) {
+      simRef.current.stop()
+      simRef.current = null
+    }
+    if (useCoords.length < 2) {
       setNavOpen(true)
       showToast('Select Origin & Destination to start on-road navigation', 'warn')
       return
@@ -595,7 +765,7 @@ export default function App() {
     setTab('home')
     const sim = createSimulator({
       speedMps: 25,
-      routeCoords: activeRouteCoords,
+      routeCoords: useCoords,
       onUpdate: (pos) => {
         setVehicle(pos)
         if (followRef.current) {
@@ -613,6 +783,90 @@ export default function App() {
     sim.start()
     setSimulating(true)
     speak('SafeMiles on-road navigation active.', 'info')
+  }
+
+  const ensureRouteForViewOrStart = async (routeObj, targetPlace = null) => {
+    if (!targetPlace && routeObj?.geometry?.length >= 2) return routeObj
+    if (!targetPlace && activeRoute?.geometry?.length >= 2) return activeRoute
+
+    const origCoord = useGpsAsOrigin
+      ? { lat: vehicle.latitude, lon: vehicle.longitude }
+      : (srcCoord || (originObj ? { lat: originObj.lat, lon: originObj.lon } : { lat: vehicle.latitude, lon: vehicle.longitude }))
+    const destPt = targetPlace
+      ? { lat: targetPlace.lat, lon: targetPlace.lon }
+      : (dstCoord || (destObj ? { lat: destObj.lat, lon: destObj.lon } : null))
+
+    if (!destPt) return null
+
+    const srcId = srcNode || undefined
+    const dstId = targetPlace?.node_id || dstNode || undefined
+    if (targetPlace) {
+      if (!srcNode && !srcCoord) {
+        setSrcCoord(origCoord)
+        setSrcCustomLabel('My Location')
+      }
+      if (targetPlace.node_id) setDstNode(targetPlace.node_id)
+      setDstCoord({ lat: targetPlace.lat, lon: targetPlace.lon })
+      setDstCustomLabel(targetPlace.name)
+    }
+
+    const paths = await loadAllPaths(
+      srcId,
+      dstId,
+      multiMethod,
+      departureHour,
+      rainMm,
+      closedEdges,
+      origCoord,
+      destPt,
+    )
+    return paths?.[0] || null
+  }
+
+  const viewDirectionsOnMap = async (routeObj, targetPlace = null) => {
+    const resolved = await ensureRouteForViewOrStart(routeObj, targetPlace)
+    const coords = resolved?.geometry
+    if (!coords || coords.length < 2) {
+      showToast('Select two different Origin & Destination points to view directions', 'warn')
+      return
+    }
+    const lons = coords.map((c) => c[0])
+    const lats = coords.map((c) => c[1])
+    const minLon = Math.min(...lons)
+    const maxLon = Math.max(...lons)
+    const minLat = Math.min(...lats)
+    const maxLat = Math.max(...lats)
+    const span = Math.max(maxLon - minLon, maxLat - minLat, 0.015)
+    const zoom = Math.max(5.8, Math.min(15.2, Math.log2(360 / span) - 1.1))
+    followRef.current = false
+    setViewState((vs) => ({
+      ...vs,
+      longitude: (minLon + maxLon) / 2,
+      latitude: (minLat + maxLat) / 2,
+      zoom,
+    }))
+    setNavOpen(false)
+    setSelectedPlace(null)
+    const distKm = ((resolved.distance_m ?? 0) / 1000).toFixed(1)
+    const mins = Math.max(1, Math.round((resolved.duration_s ?? 0) / 60))
+    showToast(`Directions ready: ${distKm} km · ${mins} min`, 'ok')
+  }
+
+  const startJourneyFromPanel = async (routeObj, targetPlace = null) => {
+    if (simRef.current?.running && !targetPlace) {
+      startSim()
+      setNavOpen(false)
+      return
+    }
+    const resolved = await ensureRouteForViewOrStart(routeObj, targetPlace)
+    const coords = resolved?.geometry
+    if (!coords || coords.length < 2) {
+      showToast('Select two different Origin & Destination points to start journey', 'warn')
+      return
+    }
+    setNavOpen(false)
+    setSelectedPlace(null)
+    startSim(coords)
   }
 
   const recenter = () => {
@@ -686,6 +940,94 @@ export default function App() {
   const displayTriggerR = simulating ? liveTriggerR : triggerR
   const approaching = useMemo(() => hazards.filter((h) => h.approaching), [hazards])
   const topHazard = approaching[0] || selectedHazard || hazards.find((h) => h.distance_m != null)
+  const topHazardKey = topHazard ? `${topHazard.id}:${topHazard.approaching ? '1' : '0'}` : ''
+
+  useEffect(() => {
+    if (!topHazardKey) {
+      setHazardPopupVisible(false)
+      return
+    }
+    if (lastPopupHazardKeyRef.current === topHazardKey) return
+    lastPopupHazardKeyRef.current = topHazardKey
+    setHazardPopupVisible(true)
+    if (hazardTimerRef.current) clearTimeout(hazardTimerRef.current)
+    hazardTimerRef.current = setTimeout(() => {
+      setHazardPopupVisible(false)
+    }, 5000)
+  }, [topHazardKey])
+
+  useEffect(() => {
+    if (!weather) return
+    setWeatherPopupVisible(true)
+    if (weatherTimerRef.current) clearTimeout(weatherTimerRef.current)
+    weatherTimerRef.current = setTimeout(() => {
+      setWeatherPopupVisible(false)
+    }, 5000)
+  }, [weather])
+
+  useEffect(() => {
+    return () => {
+      if (hazardTimerRef.current) clearTimeout(hazardTimerRef.current)
+      if (weatherTimerRef.current) clearTimeout(weatherTimerRef.current)
+      if (riskTimerRef.current) clearTimeout(riskTimerRef.current)
+    }
+  }, [])
+
+  // Load real-world stores/restaurants/pharmacies on map when zoomed in or category pill selected
+  useEffect(() => {
+    const zoom = viewState?.zoom || 0
+    if (!activePlaceCategory && zoom < 13.0) {
+      setOsmPlaces([])
+      return
+    }
+    const spanDeg = zoom >= 15 ? 0.008 : zoom >= 13.5 ? 0.015 : 0.024
+    let alive = true
+    const t = setTimeout(async () => {
+      try {
+        const res = await api.placesNearby(
+          viewState.latitude,
+          viewState.longitude,
+          activePlaceCategory || 'all',
+          spanDeg,
+        )
+        if (!alive) return
+        setOsmPlaces(res.places || [])
+      } catch {
+        /* ignore offline */
+      }
+    }, 320)
+    return () => {
+      alive = false
+      clearTimeout(t)
+    }
+  }, [viewState.latitude, viewState.longitude, viewState.zoom, activePlaceCategory])
+
+  const onSheetPointerDown = (e) => {
+    sheetDragStartRef.current = { y: e.clientY, moved: false }
+    e.currentTarget.setPointerCapture?.(e.pointerId)
+  }
+
+  const onSheetPointerMove = (e) => {
+    if (!sheetDragStartRef.current) return
+    const dy = e.clientY - sheetDragStartRef.current.y
+    if (Math.abs(dy) > 4) sheetDragStartRef.current.moved = true
+    setSheetDragY(Math.max(-90, Math.min(90, dy)))
+  }
+
+  const onSheetPointerUp = (e) => {
+    if (!sheetDragStartRef.current) return
+    const dy = e.clientY - sheetDragStartRef.current.y
+    const { moved } = sheetDragStartRef.current
+    sheetDragStartRef.current = null
+    setSheetDragY(0)
+    if (!moved || Math.abs(dy) < 8) {
+      setSheetExpanded((v) => !v)
+    } else if (dy < -24) {
+      setSheetExpanded(true)
+    } else if (dy > 24) {
+      setSheetExpanded(false)
+    }
+  }
 
   const filteredMerchants = useMemo(() => {
     if (shopFilter === 'NEARBY') return merchants
@@ -696,6 +1038,8 @@ export default function App() {
   const drowsy = vigilanceOn && vigilance.level >= 2
   const originObj = useMemo(() => roadNodes.find((n) => n.id === srcNode) || null, [roadNodes, srcNode])
   const destObj = useMemo(() => roadNodes.find((n) => n.id === dstNode) || null, [roadNodes, dstNode])
+  const originPin = srcCoord || originObj
+  const destPin = dstCoord || destObj
 
   return (
     <div className="app-shell">
@@ -749,6 +1093,7 @@ export default function App() {
               hazards={hazards}
               merchants={filteredMerchants}
               pois={pois}
+              osmPlaces={osmPlaces}
               triggerRadiusM={displayTriggerR}
               selectedId={selectedHazard?.id}
               onSelectHazard={setSelectedHazard}
@@ -765,12 +1110,60 @@ export default function App() {
               }}
               networkEdges={roadEdges}
               closedEdges={closedEdges}
-              originNode={originObj}
-              destNode={destObj}
+              originNode={originPin}
+              destNode={destPin}
+              selectedPlace={selectedPlace}
+              onSelectPlace={(pl) => {
+                setSelectedPlace(pl)
+                followRef.current = false
+                setViewState((vs) => ({
+                  ...vs,
+                  longitude: pl.lon,
+                  latitude: pl.lat,
+                  zoom: Math.max(vs.zoom, 13.5),
+                }))
+              }}
               hmmMatch={hmmMatch}
               onMapClick={handleMapClick}
               mapMode={mapMode}
             />
+          </div>
+
+          <button
+            type="button"
+            className="search-pill"
+            onClick={() => setNavOpen(true)}
+          >
+            <IconSearch />
+            <span>
+              {allPaths.length > 0
+                ? `${allPaths.length} Paths · Algos & Nav`
+                : 'Routes, All Paths & Algos'}
+            </span>
+          </button>
+
+          <div className="map-cat-strip">
+            {MAP_CATEGORIES.map((cat) => {
+              const active = activePlaceCategory === cat.id
+              return (
+                <button
+                  key={cat.id}
+                  type="button"
+                  className={`map-cat-chip ${active ? 'active' : ''}`}
+                  onClick={() => {
+                    const next = active ? null : cat.id
+                    setActivePlaceCategory(next)
+                    if (next && (viewState.zoom || 0) < 13.6) {
+                      followRef.current = false
+                      setViewState((vs) => ({ ...vs, zoom: 14.0 }))
+                    }
+                  }}
+                >
+                  <span>{cat.emoji}</span>
+                  <span>{cat.label}</span>
+                </button>
+              )
+            })}
           </div>
 
           <div className="alert-stack">
@@ -813,7 +1206,25 @@ export default function App() {
                 <span className="chev">›</span>
               </button>
             )}
-            {topHazard && (
+            {riskPopupVisible && aiRisk && (
+              <button
+                type="button"
+                className="alert-banner caution critical"
+                onClick={() => setRiskPopupVisible(false)}
+              >
+                <div className="ico">
+                  <IconWarn />
+                </div>
+                <div className="body">
+                  <strong>
+                    AI Risk {Math.round(aiRisk.risk_score * 100)}% ({aiRisk.risk_tier})
+                  </strong>
+                  <span>{aiRisk.alert_message}</span>
+                </div>
+                <span className="chev">›</span>
+              </button>
+            )}
+            {hazardPopupVisible && topHazard && (
               <button
                 type="button"
                 className={`alert-banner caution ${topHazard.approaching ? 'critical' : ''}`}
@@ -825,6 +1236,7 @@ export default function App() {
                     latitude: topHazard.latitude,
                     zoom: 14,
                   }))
+                  setHazardPopupVisible(false)
                 }}
               >
                 <div className="ico">
@@ -840,25 +1252,27 @@ export default function App() {
                 <span className="chev">›</span>
               </button>
             )}
-            {(weather?.is_hazard || true) && (
-              <div className="alert-banner weather">
+            {weatherPopupVisible && weather && (
+              <button
+                type="button"
+                className="alert-banner weather"
+                onClick={() => setWeatherPopupVisible(false)}
+              >
                 <div className="ico">
                   <IconRain />
                 </div>
                 <div className="body">
                   <strong>
-                    {weather?.is_hazard
+                    {weather.is_hazard
                       ? 'High Rainfall Detected — Reduce Speed'
                       : 'Corridor weather monitored'}
                   </strong>
                   <span>
-                    {weather
-                      ? `${weather.precipitation_mm_hr.toFixed(1)} mm/hr · Open-Meteo`
-                      : 'Open-Meteo live feed'}
+                    {`${weather.precipitation_mm_hr.toFixed(1)} mm/hr · Open-Meteo`}
                   </span>
                 </div>
                 <span className="chev">›</span>
-              </div>
+              </button>
             )}
           </div>
 
@@ -920,19 +1334,6 @@ export default function App() {
             <IconLocate />
           </button>
 
-          <button
-            type="button"
-            className="search-pill"
-            onClick={() => setNavOpen(true)}
-          >
-            <IconSearch />
-            <span>
-              {allPaths.length > 0
-                ? `${allPaths.length} Paths · Algos & Nav`
-                : 'Routes, All Paths & Algos'}
-            </span>
-          </button>
-
           <div className="zone-legend" title="Hazard zone colors">
             <span className="zl-item"><i className="zl-dot red" />Accident</span>
             <span className="zl-item"><i className="zl-dot yellow" />Ghat</span>
@@ -941,6 +1342,111 @@ export default function App() {
           </div>
 
           <div className="attrib-mini">Map data © Google · SafeMiles</div>
+
+          {selectedPlace && (
+            <div className="place-card">
+              <div className="place-card-top">
+                <div className="place-card-ico">{placeIconFor(selectedPlace.category)}</div>
+                <div className="place-card-title">
+                  <strong>{selectedPlace.name}</strong>
+                  <div className="place-card-meta">
+                    {selectedPlace.category_label && (
+                      <span className="place-badge">{selectedPlace.category_label}</span>
+                    )}
+                    {selectedPlace.rating != null && (
+                      <span className="place-rating">★ {Number(selectedPlace.rating).toFixed(1)}</span>
+                    )}
+                    {selectedPlace.distance_m != null && (
+                      <span className="place-dist">{fmtDist(selectedPlace.distance_m)} away</span>
+                    )}
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  className="close-x"
+                  aria-label="Close stop details"
+                  onClick={() => setSelectedPlace(null)}
+                >
+                  ✕
+                </button>
+              </div>
+
+              <div className="place-details-body">
+                {(selectedPlace.address || selectedPlace.subtitle) && (
+                  <div className="place-detail-row">
+                    <span>📍</span>
+                    <span>{selectedPlace.address || selectedPlace.subtitle}</span>
+                  </div>
+                )}
+                {selectedPlace.opening_hours && (
+                  <div className="place-detail-row">
+                    <span>🕒</span>
+                    <span className={selectedPlace.is_24_7 ? 'ok-txt' : ''}>{selectedPlace.opening_hours}</span>
+                  </div>
+                )}
+                {selectedPlace.phone && (
+                  <div className="place-detail-row">
+                    <span>📞</span>
+                    <a href={`tel:${selectedPlace.phone}`}>{selectedPlace.phone}</a>
+                  </div>
+                )}
+                {selectedPlace.description && (
+                  <div className="place-detail-row">
+                    <span>ℹ️</span>
+                    <span>{selectedPlace.description}</span>
+                  </div>
+                )}
+                {selectedPlace.website && (
+                  <div className="place-detail-row">
+                    <span>🌐</span>
+                    <a
+                      href={selectedPlace.website.startsWith('http') ? selectedPlace.website : `https://${selectedPlace.website}`}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      {selectedPlace.website}
+                    </a>
+                  </div>
+                )}
+              </div>
+
+              <div className="place-card-actions">
+                <button
+                  type="button"
+                  className="nav-btn-dir"
+                  onClick={() => viewDirectionsOnMap(null, selectedPlace)}
+                >
+                  🧭 Directions
+                </button>
+                <button
+                  type="button"
+                  className="nav-btn-start"
+                  onClick={() => startJourneyFromPanel(null, selectedPlace)}
+                >
+                  ▶ Start
+                </button>
+                {selectedPlace.kind === 'merchant' && (
+                  <button
+                    type="button"
+                    className="place-btn-sos"
+                    onClick={() => {
+                      const d = selectedPlace.data
+                      setSosForm((f) => ({
+                        ...f,
+                        service_domain: d.service_domain,
+                        diagnostic_code: d.service_domain,
+                      }))
+                      setSosPreview([d])
+                      setSosOpen(true)
+                      setSelectedPlace(null)
+                    }}
+                  >
+                    SOS
+                  </button>
+                )}
+              </div>
+            </div>
+          )}
 
           {drowsy && (
             <div className="drowsy-overlay">
@@ -953,40 +1459,147 @@ export default function App() {
         </div>
       </div>
 
-      <section className="sheet">
-        <div className="speed-strip">
-          <div className="pill">
-            <div className="lbl">Speed</div>
-            <div className="val amber">{Math.round(vehicle.speedKmh)}</div>
-          </div>
-          <div className="pill">
-            <div className="lbl">Trigger R</div>
-            <div className="val blue">{Math.round(displayTriggerR)}m</div>
-          </div>
-          <div className="pill" onClick={() => setNavOpen(true)} style={{ cursor: 'pointer' }}>
-            <div className="lbl">Paths</div>
-            <div className="val green">{allPaths.length || 1}</div>
+      <section
+        className={`sheet ${sheetExpanded ? 'open' : ''}`}
+        style={sheetDragY ? { transform: `translateY(${Math.max(-36, Math.min(36, sheetDragY * 0.4))}px)` } : undefined}
+      >
+        <div
+          className="sheet-handle"
+          role="button"
+          tabIndex={0}
+          aria-expanded={sheetExpanded}
+          aria-label="Slide or scroll telemetry and nearby shops"
+          onPointerDown={onSheetPointerDown}
+          onPointerMove={onSheetPointerMove}
+          onPointerUp={onSheetPointerUp}
+          onPointerCancel={onSheetPointerUp}
+          onWheel={(e) => {
+            if (!sheetExpanded && Math.abs(e.deltaY) > 6) {
+              setSheetExpanded(true)
+            } else if (sheetExpanded && e.deltaY < -20) {
+              setSheetExpanded(false)
+            }
+          }}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') setSheetExpanded((v) => !v)
+          }}
+        >
+          <span className="sheet-grab" />
+          <div className="sheet-peek">
+            <span>
+              {Math.round(vehicle.speedKmh)} km/h · R {Math.round(displayTriggerR)}m
+              {aiRisk ? ` · AI ${Math.round(aiRisk.risk_score * 100)}% ${aiRisk.risk_tier}` : ''}
+            </span>
+            <em>{sheetExpanded ? 'Slide down ▾' : 'Slide up · Nearby shops ▴'}</em>
           </div>
         </div>
 
-        <div className="sheet-head">
-          <h3>Nearby shops</h3>
-          <button type="button" onClick={openSos}>
-            See All
-          </button>
-        </div>
-        <div className="shop-row">
-          {SHOP_CATS.map((c) => (
-            <button
-              key={c.id}
-              type="button"
-              className={`shop-cat ${shopFilter === c.id ? 'active' : ''}`}
-              onClick={() => setShopFilter(c.id)}
-            >
-              <div className="bubble">{c.emoji}</div>
-              <small>{c.label}</small>
+        <div
+          ref={sheetScrollRef}
+          className="sheet-body"
+          onWheel={(e) => {
+            if (sheetExpanded && sheetScrollRef.current?.scrollTop === 0 && e.deltaY < -35) {
+              setSheetExpanded(false)
+            }
+          }}
+        >
+          <div className="speed-strip">
+            <div className="pill">
+              <div className="lbl">Speed</div>
+              <div className="val amber">{Math.round(vehicle.speedKmh)}</div>
+            </div>
+            <div className="pill">
+              <div className="lbl">Trigger R</div>
+              <div className="val blue">{Math.round(displayTriggerR)}m</div>
+            </div>
+            <div className="pill" title={aiRisk?.alert_message || 'Random Forest + Proximity AI Road Risk'}>
+              <div className="lbl">AI Risk</div>
+              <div
+                className={`val ${aiRisk?.risk_tier === 'HIGH'
+                  ? 'danger'
+                  : aiRisk?.risk_tier === 'MODERATE'
+                    ? 'amber'
+                    : 'green'
+                  }`}
+              >
+                {aiRisk ? `${Math.round(aiRisk.risk_score * 100)}%` : 'LOW'}
+              </div>
+            </div>
+            <div className="pill" onClick={() => setNavOpen(true)} style={{ cursor: 'pointer' }}>
+              <div className="lbl">Paths</div>
+              <div className="val green">{allPaths.length || 1}</div>
+            </div>
+          </div>
+
+          <div className="sheet-head">
+            <h3>Nearby shops</h3>
+            <button type="button" onClick={openSos}>
+              See All
             </button>
-          ))}
+          </div>
+          <div className="shop-row">
+            {SHOP_CATS.map((c) => (
+              <button
+                key={c.id}
+                type="button"
+                className={`shop-cat ${shopFilter === c.id ? 'active' : ''}`}
+                onClick={() => setShopFilter(c.id)}
+              >
+                <div className="bubble">{c.emoji}</div>
+                <small>{c.label}</small>
+              </button>
+            ))}
+          </div>
+
+          {filteredMerchants.length > 0 && (
+            <div className="sheet-merchant-list">
+              {filteredMerchants.slice(0, 8).map((m) => (
+                <button
+                  key={m.id}
+                  type="button"
+                  className="sheet-merchant-row"
+                  onClick={() => {
+                    setSelectedPlace({
+                      kind: 'merchant',
+                      id: m.id,
+                      name: m.business_name,
+                      category: m.service_domain.toLowerCase(),
+                      category_label: m.service_domain.replace('_', ' '),
+                      address: `Standard callout fee ₹${Math.round(m.callout_fee_standard || 0)}`,
+                      subtitle: `${m.service_domain}${m.distance_m != null ? ` · ${fmtDist(m.distance_m)}` : ''}`,
+                      phone: m.phone_verified,
+                      opening_hours: m.is_24_7 ? 'Open 24 hours' : 'Standard hours',
+                      description: `Verified roadside partner · ★ ${(m.rating || 4.6).toFixed(1)}`,
+                      rating: m.rating,
+                      fee: m.callout_fee_standard,
+                      is_24_7: m.is_24_7,
+                      distance_m: m.distance_m ?? distMeters(vehicle.latitude, vehicle.longitude, m.latitude, m.longitude),
+                      lat: m.latitude,
+                      lon: m.longitude,
+                      data: m,
+                    })
+                    setSheetExpanded(false)
+                    followRef.current = false
+                    setViewState((vs) => ({
+                      ...vs,
+                      longitude: m.longitude,
+                      latitude: m.latitude,
+                      zoom: 14.5,
+                    }))
+                  }}
+                >
+                  <div>
+                    <strong>{m.business_name}</strong>
+                    <span>
+                      {m.service_domain}
+                      {m.distance_m != null ? ` · ${fmtDist(m.distance_m)}` : ''}
+                    </span>
+                  </div>
+                  <em>₹{Math.round(m.callout_fee_standard || 0)}</em>
+                </button>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 
@@ -1115,21 +1728,31 @@ export default function App() {
         onSelectOrigin={(opt) => {
           setUseGpsAsOrigin(false)
           setSrcNode(opt.node_id)
+          if (opt.lat != null && opt.lon != null) {
+            setSrcCoord({ lat: opt.lat, lon: opt.lon })
+          }
           setSrcCustomLabel(opt.name)
         }}
         onSelectDestination={(opt) => {
           setDstNode(opt.node_id)
+          if (opt.lat != null && opt.lon != null) {
+            setDstCoord({ lat: opt.lat, lon: opt.lon })
+          }
           setDstCustomLabel(opt.name)
         }}
         onSwapEndpoints={() => {
           setUseGpsAsOrigin(false)
           const oldSrc = srcNode
+          const oldSrcCoord = srcCoord
           const oldSrcLbl = srcCustomLabel || originObj?.name || srcNode
           const oldDst = dstNode
+          const oldDstCoord = dstCoord
           const oldDstLbl = dstCustomLabel || destObj?.name || dstNode
           setSrcNode(oldDst)
+          setSrcCoord(oldDstCoord)
           setSrcCustomLabel(oldDstLbl)
           setDstNode(oldSrc)
+          setDstCoord(oldSrcCoord)
           setDstCustomLabel(oldSrcLbl)
         }}
         onUseMyGpsOrigin={useMyLiveGpsOrigin}
@@ -1171,6 +1794,9 @@ export default function App() {
         tunnelClosed={tunnelClosed}
         onToggleTunnelClosure={toggleTunnelClosure}
         loading={navLoading}
+        simulating={simulating}
+        onViewDirections={viewDirectionsOnMap}
+        onStartJourney={startJourneyFromPanel}
       />
 
       {sosOpen && (

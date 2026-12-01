@@ -6,7 +6,9 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.api import router
 from app.config import settings
 from app.models import SessionLocal, init_db
+from app.risk import get_risk_predictor
 from app.routing import get_routing_engine
+from app.schemas import RiskTelemetryRequest
 from app.seed import seed_if_empty
 
 
@@ -16,6 +18,7 @@ async def lifespan(_: FastAPI):
     async with SessionLocal() as db:
         await seed_if_empty(db)
     get_routing_engine()
+    get_risk_predictor()
     yield
 
 
@@ -40,3 +43,16 @@ async def root():
         "docs": "/docs",
         "motto": "Prevent collisions before they manifest",
     }
+
+
+@app.post("/predict-risk")
+async def predict_risk_root(payload: RiskTelemetryRequest):
+    return get_risk_predictor().predict_point(
+        lat=payload.lat,
+        lon=payload.lon,
+        speed_kmh=payload.speed_kmh,
+        weather=payload.weather,
+        visibility_m=payload.visibility_m,
+        is_night=payload.is_night,
+        curvature_deg=payload.curvature_deg,
+    )

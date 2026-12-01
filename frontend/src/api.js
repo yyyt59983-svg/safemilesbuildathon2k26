@@ -18,6 +18,7 @@ export const api = {
   health: () => req('/health'),
   hazards: () => req('/hazards'),
   merchants: () => req('/merchants'),
+  pois: () => req('/pois'),
   hazardsNearby: (body) => req('/hazards/nearby', { method: 'POST', body: JSON.stringify(body) }),
   merchantsNearby: (body, emergency = true) =>
     req(`/merchants/nearby?emergency=${emergency}`, { method: 'POST', body: JSON.stringify(body) }),
@@ -40,6 +41,11 @@ export const api = {
     req(`/routing/gnn-traffic?hour=${hour}&rain_mm_hr=${rainMmHr}`),
   routingSnap: (lat, lon) => req(`/routing/snap?lat=${lat}&lon=${lon}`),
   routingGeocode: (q) => req(`/routing/geocode?q=${encodeURIComponent(q)}`),
+  routingReverse: (lat, lon) => req(`/routing/reverse?lat=${lat}&lon=${lon}`),
+  placesNearby: (lat, lon, category = 'all', spanDeg = 0.015) =>
+    req(`/places/nearby?lat=${lat}&lon=${lon}&category=${encodeURIComponent(category)}&span_deg=${spanDeg}`),
+  riskPredict: (body) => req('/risk/predict', { method: 'POST', body: JSON.stringify(body) }),
+  riskRoute: (body) => req('/risk/route', { method: 'POST', body: JSON.stringify(body) }),
 }
 
 const CACHE_KEY = 'safemiles_corridor_v1'

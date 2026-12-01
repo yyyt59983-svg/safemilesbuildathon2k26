@@ -142,6 +142,36 @@ function HazardPin({ h, selected, onClick }) {
   )
 }
 
+const MERCHANT_ICON = {
+  PUNCTURE: '🛞',
+  MECHANIC: '🔧',
+  CRANE: '🏗️',
+  CLINIC: '🏥',
+}
+
+const POI_ICON = {
+  FUEL_PUMP: '⛽',
+  DHABA: '🍽️',
+  REST_STOP: '🛏️',
+  TRUCK_PARK: '🅿️',
+}
+
+function osmPinMeta(cat = '') {
+  const c = String(cat).toLowerCase()
+  if (c.includes('restaurant') || c.includes('fast_food') || c.includes('food')) return { cls: 'food', icon: '🍽️' }
+  if (c.includes('cafe') || c.includes('coffee')) return { cls: 'food', icon: '☕' }
+  if (c.includes('bakery')) return { cls: 'food', icon: '🥐' }
+  if (c.includes('pharmacy')) return { cls: 'health', icon: '💊' }
+  if (c.includes('hospital') || c.includes('clinic')) return { cls: 'health', icon: '🏥' }
+  if (c.includes('supermarket') || c.includes('convenience') || c.includes('shop') || c.includes('store') || c.includes('mall')) {
+    return { cls: 'shop', icon: '🛍️' }
+  }
+  if (c.includes('fuel') || c.includes('gas')) return { cls: 'service', icon: '⛽' }
+  if (c.includes('car_repair') || c.includes('mechanic')) return { cls: 'service', icon: '🔧' }
+  if (c.includes('atm') || c.includes('bank')) return { cls: 'finance', icon: '🏦' }
+  return { cls: 'shop', icon: '📍' }
+}
+
 function styleForMode(mode) {
   if (mode === 'streets') return STREETS_STYLE
   if (mode === 'satellite-pure') return SATELLITE_PURE_STYLE
@@ -157,6 +187,7 @@ export default function SafeMap({
   hazards,
   merchants,
   pois,
+  osmPlaces = [],
   triggerRadiusM,
   selectedId,
   onSelectHazard,
@@ -168,6 +199,8 @@ export default function SafeMap({
   closedEdges = [],
   originNode = null,
   destNode = null,
+  selectedPlace = null,
+  onSelectPlace,
   hmmMatch = null,
   onMapClick,
   mapMode = 'satellite',
@@ -665,6 +698,108 @@ export default function SafeMap({
           <div className="endpoint-pin dest">B</div>
         </Marker>
       )}
+
+      {(merchants || []).map((m) => {
+        const isSel = selectedPlace?.kind === 'merchant' && selectedPlace?.id === m.id
+        return (
+          <Marker
+            key={`m-${m.id}`}
+            longitude={m.longitude}
+            latitude={m.latitude}
+            anchor="center"
+            onClick={(e) => {
+              e.originalEvent.stopPropagation()
+              onSelectPlace?.({
+                kind: 'merchant',
+                id: m.id,
+                name: m.business_name,
+                category: m.service_domain.toLowerCase(),
+                category_label: m.service_domain.replace('_', ' '),
+                address: `${m.latitude.toFixed(4)}, ${m.longitude.toFixed(4)}`,
+                subtitle: `${m.service_domain} · ₹${Math.round(m.callout_fee_standard || 0)}${m.is_24_7 ? ' · 24/7' : ''}`,
+                phone: m.phone_verified,
+                opening_hours: m.is_24_7 ? 'Open 24 hours' : 'Standard hours',
+                description: `Verified roadside partner · Rating ★ ${(m.rating || 4.6).toFixed(1)}`,
+                rating: m.rating,
+                fee: m.callout_fee_standard,
+                is_24_7: m.is_24_7,
+                lat: m.latitude,
+                lon: m.longitude,
+                data: m,
+              })
+            }}
+          >
+            <button
+              type="button"
+              className={`map-shop-pin merchant ${m.service_domain === 'CLINIC' ? 'clinic' : ''} ${isSel ? 'selected' : ''}`}
+              title={`${m.business_name} (${m.service_domain})`}
+            >
+              <span>{MERCHANT_ICON[m.service_domain] || '🔧'}</span>
+            </button>
+          </Marker>
+        )
+      })}
+
+      {(pois || []).map((p) => {
+        const isSel = selectedPlace?.kind === 'poi' && selectedPlace?.id === p.id
+        return (
+          <Marker
+            key={`p-${p.id}`}
+            longitude={p.longitude}
+            latitude={p.latitude}
+            anchor="center"
+            onClick={(e) => {
+              e.originalEvent.stopPropagation()
+              onSelectPlace?.({
+                kind: 'poi',
+                id: p.id,
+                name: p.name,
+                category: p.poi_type.toLowerCase(),
+                category_label: p.poi_type.replace('_', ' '),
+                address: `${p.latitude.toFixed(4)}, ${p.longitude.toFixed(4)}`,
+                subtitle: `${p.poi_type.replace('_', ' ')}${p.notes ? ` · ${p.notes}` : ''}`,
+                opening_hours: p.is_24_7 ? 'Open 24 hours' : undefined,
+                description: p.notes,
+                is_24_7: p.is_24_7,
+                lat: p.latitude,
+                lon: p.longitude,
+                data: p,
+              })
+            }}
+          >
+            <button
+              type="button"
+              className={`map-shop-pin poi ${isSel ? 'selected' : ''}`}
+              title={`${p.name} (${p.poi_type})`}
+            >
+              <span>{POI_ICON[p.poi_type] || '📍'}</span>
+            </button>
+          </Marker>
+        )
+      })}
+
+      {(osmPlaces || []).map((op) => {
+        const meta = osmPinMeta(op.category)
+        const isSel = selectedPlace?.id === op.id
+        const showLabel = (viewState?.zoom || 0) >= 13.0 || isSel
+        return (
+          <Marker
+            key={op.id}
+            longitude={op.lon}
+            latitude={op.lat}
+            anchor="left"
+            onClick={(e) => {
+              e.originalEvent.stopPropagation()
+              onSelectPlace?.(op)
+            }}
+          >
+            <button type="button" className={`osm-pin-wrap ${isSel ? 'selected' : ''}`} title={op.name}>
+              <span className={`osm-pin-dot ${meta.cls}`}>{meta.icon}</span>
+              {showLabel && <span className="osm-pin-lbl">{op.name}</span>}
+            </button>
+          </Marker>
+        )
+      })}
 
       {vehicle && (
         <VehicleMarker

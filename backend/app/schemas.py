@@ -215,3 +215,21 @@ class RerouteRequest(BaseModel):
     rain_mm_hr: float = Field(0.0, ge=0.0)
     closed_edges: list[str] = Field(default_factory=list)
     live_incidents: dict[str, float] = Field(default_factory=dict)
+
+
+class RiskTelemetryRequest(BaseModel):
+    lat: float = Field(..., ge=-90, le=90)
+    lon: float = Field(..., ge=-180, le=180)
+    speed_kmh: float = Field(..., ge=0, le=220)
+    weather: str = Field(default="Clear", pattern="^(Clear|Rain|Heavy Rain|Fog)$")
+    visibility_m: float = Field(default=800.0, ge=10, le=10000)
+    is_night: int = Field(default=0, ge=0, le=1)
+    curvature_deg: float = Field(default=5.0, ge=0, le=180)
+
+
+class RiskRouteRequest(BaseModel):
+    geometry: list[list[float]] = Field(..., min_length=2)
+    speed_kmh: float = Field(default=55.0, ge=0, le=220)
+    weather: str = Field(default="Clear", pattern="^(Clear|Rain|Heavy Rain|Fog)$")
+    visibility_m: float = Field(default=800.0, ge=10, le=10000)
+    is_night: int = Field(default=0, ge=0, le=1)
